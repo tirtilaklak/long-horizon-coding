@@ -1,8 +1,10 @@
 # When the Pass Count Holds
 
-**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0
+**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0 · [DOI 10.5281/zenodo.25668982](https://doi.org/10.5281/zenodo.25668982)
 
 [Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Accessible text](paper.md) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
+
+On Hugging Face, [explore all 500 runs](https://huggingface.co/datasets/muse26/swe-ci-test-transitions) or [try the Amaranth and Bake exercises](https://huggingface.co/spaces/muse26/long-horizon-coding).
 
 Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests changed status. A switch test began passing. A reset-shape test began failing. One step later both passed.
 
