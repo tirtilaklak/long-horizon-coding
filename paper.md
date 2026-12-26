@@ -1,12 +1,8 @@
 # When the Pass Count Holds
 
-**Musa Emin Ozdem · December 26, 2026 · ScienceToStartup**
-
-
-
 A test-level audit of long-horizon coding agents in SWE-CI
 
-**Musa Emin Ozdem**     ·     ScienceToStartup     ·     [ORCID 0009-0002-9130-9101](https://orcid.org/0009-0002-9130-9101)
+**Musa Emin Ozdem**     ·     ScienceToStartup     ·     26 December 2026     ·     [ORCID 0009-0002-9130-9101](https://orcid.org/0009-0002-9130-9101)
 
 ### Abstract
 
@@ -23,7 +19,7 @@ In a released run on the Amaranth hardware design library, the test suite return
 |Total passes|595|595|596|
 |Total failures|149|149|148|
 
-**Table 1.** The same 744 test IDs ran at each step. The two tests shown were the only ones to change status between steps 02 and 03. The [example script](https://github.com/tirtilaklak/researchpaper/blob/main/case.py) reconstructs the table from archived reports.
+**Table 1.** The same 744 test IDs ran at each step. The two tests shown were the only ones to change status between steps 02 and 03. The [example script](https://github.com/tirtilaklak/long-horizon-coding/blob/main/case.py) reconstructs the table from archived reports.
 
 A maintainer looking at the final version sees two passes. A maintainer deciding whether to keep the intermediate version needs to know which test failed. The distinction matters whenever an intermediate version becomes someone else’s starting point.
 
@@ -48,7 +44,7 @@ For each log, we kept the initial count and clipped subsequent pass counts to th
 
 We used the [five smallest compressed archives](https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD) in the v1 iFlow TDD directory at revision 8069ce71. This kept the primary download near 4.28 GB. Smaller archives can favor shorter runs. Each supplied the same 100 task IDs across 68 repositories. One model archive on one task is one run.
 
-This is retrospective. We inspected the code and an example report before writing the [analysis plan](https://github.com/tirtilaklak/researchpaper/blob/main/docs/protocol.md). Opus 4.6 served as the development case. The other archives share tasks. They do not form an independent holdout.
+This is retrospective. We inspected the code and an example report before writing the [analysis plan](https://github.com/tirtilaklak/long-horizon-coding/blob/main/docs/protocol.md). Opus 4.6 served as the development case. The other archives share tasks. They do not form an independent holdout.
 
 > The analysis concerns a specified public function and specified released logs. We did not establish which script produced Figure 6 or reconstruct any published model ranking.
 
@@ -110,7 +106,7 @@ In the GLM-5.1 run, the two tests failed initially, passed later and failed agai
 
 ### Relevance to the final result
 
-Among the 334 runs also marked resolved under ZRR, 71 contained a qualifying loss. The flag can coexist with a temporary failure and a successful finish. The [run ledger](https://github.com/tirtilaklak/researchpaper/tree/main/results) preserves both observations.
+Among the 334 runs also marked resolved under ZRR, 71 contained a qualifying loss. The flag can coexist with a temporary failure and a successful finish. The [run ledger](https://github.com/tirtilaklak/long-horizon-coding/tree/main/results) preserves both observations.
 
 
 ---
@@ -166,7 +162,7 @@ If x Build passes turn negative, the group must contain at least a + d − x dis
 
 **Table 4.** Among 584 pairs with no decline, the bounds force a loss in 13 and rule it out in 94. The remaining 477 do not establish preservation. Requiring both phases to score all N IDs leaves 12 forced losses in 556 nondecreasing pairs.
 
-In the attrs upgrade to 22.2.0 under Claude Code with Sonnet 4.6, total passes rose from 1,074 to 1,216. The group of 1,064 other prior passes went from perfect to one negative. The [supplement](https://github.com/tirtilaklak/researchpaper/tree/main/chain) shows the row and the assumptions. A scored error can be assigned without a failed test call. These pairs cannot be pooled with Table 2.
+In the attrs upgrade to 22.2.0 under Claude Code with Sonnet 4.6, total passes rose from 1,074 to 1,216. The group of 1,064 other prior passes went from perfect to one negative. The [supplement](https://github.com/tirtilaklak/long-horizon-coding/tree/main/chain) shows the row and the assumptions. A scored error can be assigned without a failed test call. These pairs cannot be pooled with Table 2.
 
 
 ---
@@ -185,11 +181,11 @@ Our question runs in the other direction. Given that the public count rule decla
 
 Two implementations read the same archives, one with libarchive and one with Python tarfile and Zstandard. All 322 event keys agreed on archive, task, step and test ID. The flags also matched the published Python function on all 500 input series. This is a computational cross-check on shared evidence. Independent replication remains open.
 
-The [code and data](https://github.com/tirtilaklak/researchpaper) include input hashes, a small reporting utility and the [event ledger](https://github.com/tirtilaklak/researchpaper/blob/main/results/witnesses.csv). The analysis did not run untrusted code from the trajectories. A useful replication would retest adjacent snapshots in randomized order and record environment failures separately. The immediate question for such a study is how many reported losses persist on replay.
+The [code and data](https://github.com/tirtilaklak/long-horizon-coding) include input hashes, a small reporting utility and the [event ledger](https://github.com/tirtilaklak/long-horizon-coding/blob/main/results/witnesses.csv). The analysis did not run untrusted code from the trajectories. A useful replication would retest adjacent snapshots in randomized order and record environment failures separately. The immediate question for such a study is how many reported losses persist on replay.
 
 ### Sources and disclosure
 
 Chen et al., [SWE-CI](https://arxiv.org/abs/2603.03823), arXiv 2603.03823v4. [Trajectory release](https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD), SHA 8069ce71. [Scoring code](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/summarize.py#L47-L113), SHA b2a0620f. Lam et al., [SWE-Chain](https://arxiv.org/html/2605.14415v1), arXiv 2605.14415. Li et al., [LoopsBench](https://arxiv.org/abs/2608.00267), arXiv 2608.00267. Jiang et al., [Runnable Commit Untangling for Coding Agents](https://arxiv.org/pdf/2610.11593#page=8), arXiv 2610.11593. SoTALab, [SWE-Continuum](https://sotalab.ai/blog/swe-continuum), research post.
 
-Musa Emin Ozdem set the research direction. OpenAI Codex agents designed and ran the analyses and drafted this note. Claude reviewed earlier proposals. This working paper has not undergone peer review. [Replication and corrections](https://github.com/tirtilaklak/researchpaper/issues) are welcome.
+Musa Emin Ozdem set the research direction. OpenAI Codex agents designed and ran the analyses and drafted this note. Claude reviewed earlier proposals. This working paper has not undergone peer review. [Replication and corrections](https://github.com/tirtilaklak/long-horizon-coding/issues) are welcome.
 

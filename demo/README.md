@@ -22,7 +22,7 @@ The same 744 tests ran twice. Each time 595 passed. Can you tell whether every e
 
 Use the Amaranth exercise to make a judgment before you see the individual results. Then compare two runs on Bake. The last two failures in one run tell a different story than the last two failures in the other. One clearly labeled simulation replaces a failure with a skip.
 
-[Paper](https://github.com/tirtilaklak/researchpaper/blob/main/paper.pdf) · [Reproduction code](https://github.com/tirtilaklak/researchpaper)
+[Paper](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Reproduction code](https://github.com/tirtilaklak/long-horizon-coding)
 
 ## Evidence
 
@@ -43,4 +43,4 @@ Open `index.html` in a browser. This is a static, self-contained exercise with n
 
 ## Collaborate
 
-Benchmark maintainers can [open an issue](https://github.com/tirtilaklak/researchpaper/issues) with a public run ID and two adjacent test summaries. Include the scoring revision and explain how the runner marks skipped or uncollected tests. Please omit private logs and credentials.
+Benchmark maintainers can [open an issue](https://github.com/tirtilaklak/long-horizon-coding/issues) with a public run ID and two adjacent test summaries. Include the scoring revision and explain how the runner marks skipped or uncollected tests. Please omit private logs and credentials.

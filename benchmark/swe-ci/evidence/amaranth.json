@@ -1,0 +1,13 @@
+{
+  "roster_changed": false,
+  "checked": 595,
+  "retained": 594,
+  "failed_calls": 1,
+  "unobserved": 0,
+  "failed_id_sha256": [
+    "e7fbb4c23c10d461d57b28d716fff7eed82247817dce5c3d967a918b73ed8806"
+  ],
+  "final_passes": 1,
+  "final_failures": 0,
+  "final_unobserved": 0
+}

@@ -1,0 +1,238 @@
+From 7296eb857dbbba87859069317c8915dde8281aaf Mon Sep 17 00:00:00 2001
+From: Musa Emin Ozdem <154383367+tirtilaklak@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 12:59:48 -0800
+Subject: [PATCH] feat: add an optional report for changes in individual pytest
+ outcomes
+
+Compare two user-specified test reports by exact pytest node ID.
+Count a failed call separately from absent tests and abnormal setup or
+teardown. Optionally restrict the cohort to reference passes and report
+how many failed calls passed again in a final report.
+
+The command uses only the standard library and leaves existing
+summaries unchanged.
+---
+ README.md                 | 25 +++++++++++
+ src/swe_ci/transitions.py | 88 +++++++++++++++++++++++++++++++++++++++
+ tests/test_transitions.py | 76 +++++++++++++++++++++++++++++++++
+ 3 files changed, 189 insertions(+)
+ create mode 100644 src/swe_ci/transitions.py
+ create mode 100644 tests/test_transitions.py
+
+diff --git a/README.md b/README.md
+index 4f5e2f9..ae0443c 100644
+--- a/README.md
++++ b/README.md
+@@ -155,6 +155,31 @@ PYTHONPATH=src python -m swe_ci.summarize \
+     --splitting <SPLITTING>
+ ```
+ 
++#### Optional per-test comparison
++
++Two steps can have the same number of passes even if a previously passing
++test fails. To check one consecutive pair of recorded states, supply the
++two pytest JSON reports in order. In a released trajectory, for example,
++
++```bash
++PYTHONPATH=src python -m swe_ci.transitions \
++    "$TASK/Iter_02/test_report.json" "$TASK/Iter_03/test_report.json" \
++    --target "$TASK/target/test_report.json" --final "$TASK/Iter_04/test_report.json"
++```
++
++Set `TASK` to the task directory. In a local run, use the corresponding
++timestamped paths. Verify the ordering against `iteration.jsonl` and do
++not compare across a missing attempt. The optional `--target` restricts the
++earlier passes to tests that passed on the reference. The optional `--final`
++checks the affected tests at the last step.
++
++The comparison matches exact pytest node IDs and requires normal setup and
++teardown. Skips, absent IDs and stage errors count as unobserved. A changed
++roster is flagged, but common tests are still compared. Each failed ID is
++reported as the SHA-256 digest of its UTF-8 bytes. This check cannot verify
++test source equality or explain why a call failed. It leaves the score
++calculation unchanged.
++
+ ### 🧹 Clearing Unfinished Tasks
+ You can clean up unfinished or failed tasks by using the `swe_ci.clear` command and specifying the `--experiment_name` and `--splitting` parameters. The command will list all unfinished tasks and prompt for confirmation before removal:
+ ```bash
+diff --git a/src/swe_ci/transitions.py b/src/swe_ci/transitions.py
+new file mode 100644
+index 0000000..bbc1827
+--- /dev/null
++++ b/src/swe_ci/transitions.py
+@@ -0,0 +1,88 @@
++"""Compare adjacent SWE-CI pytest reports without changing benchmark scores."""
++
++import argparse
++import hashlib
++import json
++from collections import Counter
++from pathlib import Path
++
++
++def outcomes(report):
++    """Index completed calls. Keep skipped tests and stage errors unclassified."""
++    if report.get("exitcode") not in (0, 1):
++        raise ValueError("expected pytest exit code 0 or 1")
++    rows = report["tests"]
++    counts = Counter(row["outcome"] for row in rows)
++    summary = report["summary"]
++    if len(rows) != summary["total"] or any(
++        summary.get(key) != count for key, count in counts.items()
++    ):
++        raise ValueError("pytest summary does not match test records")
++    result = {}
++    for row in rows:
++        name = row["nodeid"]
++        if not isinstance(name, str) or not name or name in result:
++            raise ValueError("expected a unique, non-empty node ID per test")
++        status = row["outcome"]
++        regular = (
++            status in ("passed", "failed")
++            and row.get("setup", {}).get("outcome") == "passed"
++            and row.get("call", {}).get("outcome") == status
++            and row.get("teardown", {}).get("outcome") == "passed"
++        )
++        result[name] = status if regular else None
++    return result
++
++
++def compare(before, after, *, target=None, final=None):
++    """Follow previous passes by exact pytest node ID. Never infer a missing result."""
++    old, new = outcomes(before), outcomes(after)
++    checked = {name for name, status in old.items() if status == "passed"}
++    if target is not None:
++        reference = outcomes(target)
++        checked = {name for name in checked if reference.get(name) == "passed"}
++    lost = {name for name in checked if new.get(name) == "failed"}
++    retained = sum(new.get(name) == "passed" for name in checked)
++    result = {
++        "roster_changed": old.keys() != new.keys(),
++        "checked": len(checked),
++        "retained": retained,
++        "failed_calls": len(lost),
++        "unobserved": len(checked) - retained - len(lost),
++        "failed_id_sha256": sorted(
++            hashlib.sha256(name.encode("utf-8")).hexdigest() for name in lost
++        ),
++    }
++    if final is not None:
++        last = outcomes(final)
++        result["final_passes"] = sum(last.get(name) == "passed" for name in lost)
++        result["final_failures"] = sum(last.get(name) == "failed" for name in lost)
++        result["final_unobserved"] = sum(last.get(name) is None for name in lost)
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("before", type=Path, help="earlier test_report.json")
++    parser.add_argument("after", type=Path, help="next test_report.json")
++    parser.add_argument("--target", type=Path, help="restrict to target passes")
++    parser.add_argument("--final", type=Path, help="follow failed calls at the last step")
++    paths = vars(parser.parse_args())
++    reports = {}
++    for label, path in paths.items():
++        if path is None:
++            continue
++        try:
++            report = json.loads(path.read_text(encoding="utf-8"))
++        except (OSError, ValueError):
++            parser.error(f"cannot read {label} as a JSON report")
++        reports[label] = report
++    try:
++        result = compare(**reports)
++    except (AttributeError, TypeError, KeyError, ValueError):
++        parser.error("expected complete pytest reports with unique test IDs")
++    print(json.dumps(result, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_transitions.py b/tests/test_transitions.py
+new file mode 100644
+index 0000000..4afc653
+--- /dev/null
++++ b/tests/test_transitions.py
+@@ -0,0 +1,76 @@
++import hashlib
++import unittest
++from collections import Counter
++
++from swe_ci.transitions import compare
++
++
++def report(**statuses):
++    return {
++        "exitcode": int("failed" in statuses.values()),
++        "summary": {"total": len(statuses), **Counter(statuses.values())},
++        "tests": [
++            {
++                "nodeid": name, "outcome": status,
++                "setup": {"outcome": "passed"},
++                "call": {"outcome": status},
++                "teardown": {"outcome": "passed"},
++            } for name, status in statuses.items()
++        ],
++    }
++
++
++class TestTransitions(unittest.TestCase):
++    def test_flat_count_with_order_reversed_and_recovery(self):
++        result = compare(
++            report(a="passed", b="failed"), report(b="passed", a="failed"),
++            final=report(a="passed", b="passed"),
++        )
++        self.assertFalse(result["roster_changed"])
++        self.assertEqual(result["checked"], 1)
++        self.assertEqual(result["failed_calls"], 1)
++        self.assertEqual(result["failed_id_sha256"], [hashlib.sha256(b"a").hexdigest()])
++        self.assertEqual(result["final_passes"], 1)
++
++    def test_absent_and_skipped_are_unobserved(self):
++        result = compare(
++            report(a="passed", b="passed", c="passed"),
++            report(b="skipped", c="passed", new="passed"),
++        )
++        self.assertTrue(result["roster_changed"])
++        self.assertEqual(result["retained"], 1)
++        self.assertEqual(result["unobserved"], 2)
++        self.assertEqual(result["failed_calls"], 0)
++        self.assertNotIn("final_passes", result)
++
++    def test_bad_stages_are_unobserved(self):
++        for step in ("setup", "call", "teardown"):
++            with self.subTest(step=step):
++                after = report(a="failed")
++                del after["tests"][0][step]
++                result = compare(report(a="passed"), after)
++                self.assertEqual(result["unobserved"], 1)
++                self.assertEqual(result["failed_calls"], 0)
++
++    def test_reference_exclusions_and_last_step(self):
++        result = compare(
++            report(a="passed", b="passed", c="passed", d="passed"),
++            report(a="failed", b="failed", c="failed", d="failed"),
++            target=report(a="passed", b="failed", c="passed"),
++            final=report(a="failed"),
++        )
++        self.assertEqual(result["checked"], 2)
++        self.assertEqual(result["failed_calls"], 2)
++        self.assertEqual(result["final_failures"], 1)
++        self.assertEqual(result["final_unobserved"], 1)
++
++    def test_reject_duplicate_id(self):
++        before = report(a="passed", b="passed")
++        before["tests"][1]["nodeid"] = "a"
++        with self.assertRaises(ValueError):
++            compare(before, report(a="failed"))
++
++    def test_reject_invalid_exit_and_incomplete_report(self):
++        for invalid in ({"exitcode": 2}, {"summary": {"total": 2}}):
++            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
++                compare(report(a="passed"), report(a="failed") | invalid)
+
+base-commit: b2a0620f0168a5a89681be7919a98d9a49ab22af
+-- 
+2.56.1
+

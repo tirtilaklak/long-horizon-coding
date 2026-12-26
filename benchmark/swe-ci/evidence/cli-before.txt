@@ -1,0 +1,14 @@
+⚠️ Errror occured when load results from experiments/run/bad/iteration.jsonl: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')
+Total tasks: 3, avaliable: 3
+                                                           
+                    📊 Experiment: run                     
+                                                           
+╔═════════╤═══════════════╤══════════╤═══════════╤════════╗
+║ Task ID │ EVOSCORE(Γ=1) │ RESOLVED │ ZERO_REG. │    ZRR ║
+╟─────────┼───────────────┼──────────┼───────────┼────────╢
+║ a       │        1.0000 │   1.0000 │    1.0000 │ 1.0000 ║
+║ bad     │        1.0000 │   1.0000 │    1.0000 │ 1.0000 ║
+║ c       │       -1.0000 │   0.0000 │    0.0000 │ 0.0000 ║
+╟─────────┼───────────────┼──────────┼───────────┼────────╢
+║ AVERAGE │        0.3333 │   0.6667 │    0.6667 │ 0.6667 ║
+╚═════════╧═══════════════╧══════════╧═══════════╧════════╝

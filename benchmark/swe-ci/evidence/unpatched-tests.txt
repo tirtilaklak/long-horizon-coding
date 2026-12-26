@@ -1,0 +1,54 @@
+test_bad_middle_log_neither_duplicates_nor_shifts_results (test_summarize.TestSummarize.test_bad_middle_log_neither_duplicates_nor_shifts_results) ... FAIL
+test_first_log_missing (test_summarize.TestSummarize.test_first_log_missing) ... ERROR
+test_no_valid_logs (test_summarize.TestSummarize.test_no_valid_logs) ... ERROR
+test_valid_logs_are_unchanged (test_summarize.TestSummarize.test_valid_logs_are_unchanged) ... ok
+
+======================================================================
+ERROR: test_first_log_missing (test_summarize.TestSummarize.test_first_log_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_summarize.py", line 46, in test_first_log_missing
+    show, _ = self.summarize({"missing": None, "good": RESOLVED})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_summarize.py", line 42, in summarize
+    summary.summarize()
+  File "src/swe_ci/benchmark/summarize.py", line 120, in summarize
+    task_results.append(metrics)
+                        ^^^^^^^
+UnboundLocalError: cannot access local variable 'metrics' where it is not associated with a value
+
+======================================================================
+ERROR: test_no_valid_logs (test_summarize.TestSummarize.test_no_valid_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_summarize.py", line 59, in test_no_valid_logs
+    show, output = self.summarize({"empty": "", "missing": None})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_summarize.py", line 42, in summarize
+    summary.summarize()
+  File "src/swe_ci/benchmark/summarize.py", line 120, in summarize
+    task_results.append(metrics)
+                        ^^^^^^^
+UnboundLocalError: cannot access local variable 'metrics' where it is not associated with a value
+
+======================================================================
+FAIL: test_bad_middle_log_neither_duplicates_nor_shifts_results (test_summarize.TestSummarize.test_bad_middle_log_neither_duplicates_nor_shifts_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_summarize.py", line 53, in test_bad_middle_log_neither_duplicates_nor_shifts_results
+    self.assertEqual((name, ids), ("run", ["a", "c"]))
+AssertionError: Tuples differ: ('run', ['a', 'bad', 'c']) != ('run', ['a', 'c'])
+
+First differing element 1:
+['a', 'bad', 'c']
+['a', 'c']
+
+- ('run', ['a', 'bad', 'c'])
+?               -------
+
++ ('run', ['a', 'c'])
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=1, errors=2)

@@ -8,7 +8,7 @@ authors:
   - family-names: Ozdem
     given-names: Musa Emin
     orcid: "https://orcid.org/0009-0002-9130-9101"
-repository-code: "https://github.com/tirtilaklak/researchpaper"
+repository-code: "https://github.com/tirtilaklak/long-horizon-coding"
 keywords: [long-horizon coding, SWE-CI, software testing, coding agents, SWE-Chain]
 preferred-citation:
   type: report

@@ -64,6 +64,14 @@ The scan verifies archive sizes and SHA-256 digests in [inputs.json](inputs.json
 
 The [results dictionary](docs/fields.md) documents all four ledgers, matching exclusions and sensitivities. A blank outcome means we did not evaluate that run for the primary question. For an exact two-test example, run case.py on the Opus 4.6 cache alone. To explore without downloading raw archives, open [demo/index.html](demo/index.html) locally.
 
+## Two proposed changes for SWE-CI
+
+An unreadable iteration log can leave the previous task’s numbers in the summary. A [three-task reproduction](benchmark/swe-ci/cli_example.py) shows how this happens. [Patch 01](benchmark/swe-ci/01-skip-invalid-logs.patch) reports the missing record and summarizes only the available tasks. The incomplete result needs a coverage label. We ran the official summary command before and after the change on all 500 archived logs used here. Every score stayed the same.
+
+[Patch 02](benchmark/swe-ci/02-test-transitions.patch) adds an optional test-level comparison. In the Amaranth example, it reports 594 retained passes and one failed call among the previous 595. The reset test passed again in the next report.
+
+Both patches apply to the pinned upstream revision. [Reproduction instructions and test outputs](benchmark/swe-ci/) are included. These are proposals. The example with a malformed log is synthetic. It gives no reason to revise the historical leaderboard.
+
 ## Add a paired check
 
 ```sh
@@ -76,6 +84,6 @@ The [SWE-Chain supplement](chain/) explains what can still be inferred when only
 
 ## Replications and corrections
 
-Please [open an issue](https://github.com/tirtilaklak/researchpaper/issues) to replicate another archive. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
+Please [open an issue](https://github.com/tirtilaklak/long-horizon-coding/issues) to replicate another archive. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
 
 Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction. OpenAI Codex agents wrote and ran the analysis and drafted the report. Claude reviewed earlier proposals.
