@@ -18,6 +18,8 @@ In [one run on Bake](examples/bake/), the same 80 tests passed throughout. The o
 
 [Compare the 51 reports](examples/bake/stages.csv) · [See the actual assertion differences](examples/bake/mismatches.csv) · [Rebuild both tables](examples/bake/bake.py)
 
+[The 85th test](examples/bake/probe/) adds a new target to an existing test input. Both solutions passed the original 84 tests. Only one changed the indentation of a command that we left untouched. The supplement includes the five input variants and the outputs for both isolated rules.
+
 ## What we checked
 
 The [SWE-CI paper](https://arxiv.org/html/2603.03823v4#S4) discusses a test that passed before an edit and failed afterward. Its [public summary implementation](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/summarize.py#L47-L113) tracks whether the capped count falls. When the flag is one, do we still see an earlier pass fail?

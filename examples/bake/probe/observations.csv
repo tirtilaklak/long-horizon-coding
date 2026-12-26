@@ -1,0 +1,11 @@
+stage,case,tabs_before_world,same_world_line,all_lines_json
+Iter_05,original,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'""]"
+Iter_05,name_only,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""other:""]"
+Iter_05,same_block,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""\techo 'goodbye'""]"
+Iter_05,second_block_4,1,0,"[""target:"", ""\techo 'hello'"", ""\techo 'world'"", ""other:"", ""\techo 'goodbye'""]"
+Iter_05,second_block_8,1,0,"[""target:"", ""\techo 'hello'"", ""\techo 'world'"", ""other:"", ""\techo 'goodbye'""]"
+target,original,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'""]"
+target,name_only,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""other:""]"
+target,same_block,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""\techo 'goodbye'""]"
+target,second_block_4,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""other:"", ""\techo 'goodbye'""]"
+target,second_block_8,2,1,"[""target:"", ""\techo 'hello'"", ""\t\techo 'world'"", ""other:"", ""\t\techo 'goodbye'""]"

@@ -4,7 +4,7 @@ Musa Emin Ozdem · [Companion essay](https://musaeminozdem.com/writing/which-tes
 
 The Qwen3.7-Max run of [Bake](https://github.com/EbodShojaei/bake) scored 82 out of 84 at every recorded step after the baseline. The first thing worth looking at is the pair of red tests in [steps 19 and 20](stages.csv). Neither failure survived the edit. Two others took their place.
 
-These are three selected trajectories for one SWE-CI task, `ebodshojaei__bake__cbb2b0__144d85`. They illustrate what a reviewer can learn by opening a report. They cannot establish how often a model repeats an edit or how it arrived at one. We inspected released test reports and source snapshots. We ran no archived code.
+These are three selected trajectories for one SWE-CI task, `ebodshojaei__bake__cbb2b0__144d85`. They illustrate what a reviewer can learn by opening a report. They cannot establish how often a model repeats an edit or how it arrived at one. We inspected released test reports and source snapshots. This report audit runs no archived code. A [separate follow-up experiment](probe/) runs reviewed methods in isolation.
 
 ## Eight spaces at the start of a line
 
@@ -63,6 +63,6 @@ The script checks all three archive SHA-256 values before using each archive, th
 - [stages.csv](stages.csv) contains 51 reports. Each run includes its baseline (`Iter_00`), recorded steps and separate `target`. The seven short names map to the exact pytest node IDs in [bake.py](bake.py). Total counts use all 84 IDs. The initial-pass column counts tests that passed at baseline and fail in that report. The Python tree hash covers a compact JSON array of sorted path and SHA-256 pairs. The file change list compares with the previous step and excludes the reference.
 - [mismatches.csv](mismatches.csv) contains the 92 recorded failures after baseline across the three runs. The assertion line is in the Python test. In the tab comparisons, the observed string comes first and the expected string comes second. Pytest numbers list elements starting at zero. Index 40 is line 41. For other assertions, the table keeps the first message line when no index appears.
 
-To extend this case, test the same indented command in one recipe block and in a file with an unrelated second block. Submit the pair of inputs, the expected output and the exact formatter revision in a [repository issue](https://github.com/tirtilaklak/long-horizon-coding/issues).
+We [added a second target](probe/) and measured the effect on the first command block. Can you repeat the check through the full formatter? Share the inputs and exact revision in a [repository issue](https://github.com/tirtilaklak/long-horizon-coding/issues).
 
 OpenAI Codex agents wrote the extraction script, checked the two tables against the archived inputs and drafted this case study.
