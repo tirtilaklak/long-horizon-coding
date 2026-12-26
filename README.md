@@ -12,6 +12,12 @@ Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests 
 | Reset shape | Pass | Fail | Pass |
 | Total passes | 595 | 595 | 596 |
 
+## Twenty edits at 82 out of 84
+
+In [one run on Bake](examples/bake/), the same 80 tests passed throughout. The other four switched sides on every edit after the first. The Python files at edit 19 match those at edit 9 byte for byte. On the same task, another agent made a similar swap at 82 and passed all 84 tests one edit later.
+
+[Compare the 51 reports](examples/bake/stages.csv) · [See the actual assertion differences](examples/bake/mismatches.csv) · [Rebuild both tables](examples/bake/bake.py)
+
 ## What we checked
 
 The [SWE-CI paper](https://arxiv.org/html/2603.03823v4#S4) discusses a test that passed before an edit and failed afterward. Its [public summary implementation](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/summarize.py#L47-L113) tracks whether the capped count falls. When the flag is one, do we still see an earlier pass fail?
