@@ -2,7 +2,7 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0
 
-[Read the paper](paper.pdf) · [Accessible text](paper.md) · [Run ledger](results/runs.csv) · [Interactive exercise](demo/) · [Study protocol](docs/protocol.md)
+[Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Accessible text](paper.md) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
 
 Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests changed status. A switch test began passing. A reset-shape test began failing. One step later both passed.
 
