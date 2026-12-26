@@ -1,0 +1,180 @@
+{
+  "pairs_sha256": "7f764b67a8a30c4d3344590f4e323f2f49869ffd712abb38eb703a54151fb1cb",
+  "counts": {
+    "all_pairs": {
+      "forced": 35,
+      "ruled_out": 94,
+      "unresolved": 477
+    },
+    "rising": {
+      "forced": 12,
+      "ruled_out": 24,
+      "unresolved": 187
+    },
+    "flat": {
+      "forced": 1,
+      "ruled_out": 70,
+      "unresolved": 290
+    },
+    "falling": {
+      "forced": 22,
+      "ruled_out": 0,
+      "unresolved": 0
+    },
+    "nondecreasing": {
+      "forced": 13,
+      "ruled_out": 94,
+      "unresolved": 477
+    },
+    "full_capacity_nondecreasing": {
+      "forced": 12,
+      "ruled_out": 85,
+      "unresolved": 459
+    }
+  },
+  "forced_despite_nondecrease": [
+    {
+      "chain": "attrs_21.3.0_to_26.1.0",
+      "configuration": "claudecode-anthropic-claude-sonnet-4-6",
+      "previous": "22.1.0",
+      "target": "22.2.0",
+      "build_pass": 1074,
+      "fix_pass": 1216,
+      "lower": 1,
+      "upper": 11,
+      "full_capacity": true
+    },
+    {
+      "chain": "attrs_21.3.0_to_26.1.0",
+      "configuration": "opencode-zai-coding-plan-glm-5.1",
+      "previous": "23.1.0",
+      "target": "23.2.0",
+      "build_pass": 1146,
+      "fix_pass": 1234,
+      "lower": 1,
+      "upper": 17,
+      "full_capacity": false
+    },
+    {
+      "chain": "conan_2.12.0_to_2.20.1",
+      "configuration": "claudecode-anthropic-claude-opus-4-7",
+      "previous": "2.16.1",
+      "target": "2.17.0",
+      "build_pass": 1677,
+      "fix_pass": 4611,
+      "lower": 2,
+      "upper": 47,
+      "full_capacity": true
+    },
+    {
+      "chain": "conan_2.12.0_to_2.20.1",
+      "configuration": "opencode-openai-gpt-5.4",
+      "previous": "2.16.0",
+      "target": "2.16.1",
+      "build_pass": 4522,
+      "fix_pass": 4525,
+      "lower": 1,
+      "upper": 2,
+      "full_capacity": true
+    },
+    {
+      "chain": "conan_2.23.0_to_2.28.1",
+      "configuration": "codex-openai-gpt-5.4",
+      "previous": "2.27.1",
+      "target": "2.28.0",
+      "build_pass": 5045,
+      "fix_pass": 5230,
+      "lower": 1,
+      "upper": 50,
+      "full_capacity": true
+    },
+    {
+      "chain": "flask_2.0.0_to_2.3.3",
+      "configuration": "claudecode-anthropic-claude-opus-4-6",
+      "previous": "2.1.3",
+      "target": "2.2.0",
+      "build_pass": 431,
+      "fix_pass": 432,
+      "lower": 2,
+      "upper": 19,
+      "full_capacity": true
+    },
+    {
+      "chain": "flask_2.0.0_to_2.3.3",
+      "configuration": "claudecode-anthropic-claude-sonnet-4-6",
+      "previous": "2.1.3",
+      "target": "2.2.0",
+      "build_pass": 426,
+      "fix_pass": 427,
+      "lower": 2,
+      "upper": 28,
+      "full_capacity": true
+    },
+    {
+      "chain": "flask_2.0.0_to_2.3.3",
+      "configuration": "opencode-openai-gpt-5.4",
+      "previous": "2.1.3",
+      "target": "2.2.0",
+      "build_pass": 430,
+      "fix_pass": 446,
+      "lower": 3,
+      "upper": 6,
+      "full_capacity": true
+    },
+    {
+      "chain": "pytest_7.0.0_to_7.4.4",
+      "configuration": "opencode-openrouter-z-ai-glm-5.1",
+      "previous": "7.0.1",
+      "target": "7.1.0",
+      "build_pass": 3029,
+      "fix_pass": 3032,
+      "lower": 3,
+      "upper": 10,
+      "full_capacity": true
+    },
+    {
+      "chain": "pytest_8.0.0_to_8.3.5",
+      "configuration": "codex-openai-gpt-5.5",
+      "previous": "8.0.2",
+      "target": "8.1.1",
+      "build_pass": 3504,
+      "fix_pass": 3509,
+      "lower": 1,
+      "upper": 55,
+      "full_capacity": true
+    },
+    {
+      "chain": "urllib3_2.0.7_to_2.6.3",
+      "configuration": "opencode-openai-gpt-5.4",
+      "previous": "2.6.1",
+      "target": "2.6.2",
+      "build_pass": 1744,
+      "fix_pass": 1818,
+      "lower": 7,
+      "upper": 7,
+      "full_capacity": true
+    },
+    {
+      "chain": "xarray_2022.11.0_to_2023.7.0",
+      "configuration": "opencode-minimax-cn-coding-plan-MiniMax-M2.7-highspeed",
+      "previous": "2023.3.0",
+      "target": "2023.4.0",
+      "build_pass": 13574,
+      "fix_pass": 13574,
+      "lower": 1,
+      "upper": 19,
+      "full_capacity": true
+    },
+    {
+      "chain": "xarray_2022.11.0_to_2023.7.0",
+      "configuration": "opencode-zai-coding-plan-glm-5.1",
+      "previous": "2022.11.0",
+      "target": "2022.12.0",
+      "build_pass": 13737,
+      "fix_pass": 13752,
+      "lower": 1,
+      "upper": 11,
+      "full_capacity": true
+    }
+  ]
+}

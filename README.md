@@ -1,1 +1,81 @@
-# researchpaper
+# When the Pass Count Holds
+
+**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0
+
+[Read the paper](paper.pdf) · [Accessible text](paper.md) · [Run ledger](results/runs.csv) · [Interactive exercise](demo/) · [Study protocol](docs/protocol.md)
+
+Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests changed status. A switch test began passing. A reset-shape test began failing. One step later both passed.
+
+| Test | 02 | 03 | 04 |
+| --- | --- | --- | --- |
+| Enum switch | Fail | Pass | Pass |
+| Reset shape | Pass | Fail | Pass |
+| Total passes | 595 | 595 | 596 |
+
+## What we checked
+
+The [SWE-CI paper](https://arxiv.org/html/2603.03823v4#S4) discusses a test that passed before an edit and failed afterward. Its [public summary implementation](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/summarize.py#L47-L113) tracks whether the capped count falls. When the flag is one, do we still see an earlier pass fail?
+
+We examined 500 runs across the same 100 tasks in five [released trajectory archives](https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD). We took the smallest five files by compressed size in the v1 iFlow TDD directory. The selection favors affordable reproduction and can bias results.
+
+| Archive, 100 runs each | Zero_reg. = 1 | With a matched loss | All affected tests passed at end |
+| --- | ---: | ---: | ---: |
+| Claude Opus 4.6 | 76 | 22 | 22 |
+| Claude Opus 4.7 | 79 | 12 | 12 |
+| GLM-5.1 | 60 | 16 | 15 |
+| GPT-5.5 | 68 | 13 | 13 |
+| Qwen3.7-Max | 62 | 12 | 11 |
+| **Total** | **345** | **75** | **73** |
+
+Each run counts once. **75 of 345 (21.7%)** contained a loss under the matching rule. We required the same full pytest ID, identical adjacent ID sets, passing setup and teardown, a passing call followed by a failed call, matching file hashes in both states and target, and a normal target pass. Of 280 runs with strictly rising raw totals, 45 also contained a loss. The two affected runs with outstanding failures concern the same Bake task.
+
+These are recorded outcomes. A timeout can fail a call. We have no causal estimate of software defects and no basis to revise the original leaderboard. The score implementation is pinned. The exact provenance of Figure 6 is still open. This study has not been peer reviewed.
+
+## Check the tables offline
+
+Use Python 3.11 or later. The first two commands need only the standard library. Keep assertions enabled.
+
+```sh
+python verify.py
+python chain/audit_chain.py
+```
+
+The first command checks ledger consistency. The second checks the conditional bounds on 606 SWE-Chain repairs. Neither substitutes for reconstructing the tables from their sources.
+
+## Rebuild from the original archives
+
+On Linux install libarchive with Zstandard support, for example Debian's libarchive13 or libarchive13t64. Use a fresh working directory with at least 6 GB free. The main archive downloads total 4,279,880,166 bytes. The separate SWE-Chain supplement downloads about 421 MB. No model API keys, Docker or agent executions are needed.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m unittest discover -s chain -v
+python fetch.py data
+python scan.py data/*.tar.zst
+python audit.py data --output rebuilt
+diff -ru results rebuilt
+python case.py data
+python chain/audit_chain.py --download
+```
+
+The scan verifies archive sizes and SHA-256 digests in [inputs.json](inputs.json). It streams each archive without extracting or executing its source. Local caches contain node IDs and digests. Keep them private. If a network proxy strips byte ranges, download the five files directly at the revision linked above and begin at the scan step. The scan fails on any digest mismatch.
+
+The [results dictionary](docs/fields.md) documents all four ledgers, matching exclusions and sensitivities. A blank outcome means we did not evaluate that run for the primary question. For an exact two-test example, run case.py on the Opus 4.6 cache alone. To explore without downloading raw archives, open [demo/index.html](demo/index.html) locally.
+
+## Add a paired check
+
+```sh
+python paired_report.py before.json after.json --target target.json
+```
+
+Use pytest-json-report documents with per-test stages. The small reporting tool counts retained IDs, failed calls and missing follow-up. It rejects duplicate IDs. It cannot verify file bytes from reports alone. The full study additionally requires file hashes and a stable roster. Keep the existing score alongside any new report.
+
+The [SWE-Chain supplement](chain/) explains what can still be inferred when only counts survive. Its bounds are conditional on a common test universe. Its denominators and outcomes differ from those of SWE-CI.
+
+## Replications and corrections
+
+Please [open an issue](https://github.com/tirtilaklak/researchpaper/issues) to replicate another archive. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
+
+Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction. OpenAI Codex agents wrote and ran the analysis and drafted the report. Claude reviewed earlier proposals.

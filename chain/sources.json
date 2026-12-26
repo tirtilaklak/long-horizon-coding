@@ -1,0 +1,12 @@
+{
+  "results.zip": {
+    "url": "https://huggingface.co/datasets/For-Anonymous-Submission-90/SWE-Chain-Results/resolve/ec34382f6075306590a39613f1c4f390d06079db/results.zip",
+    "bytes": 362765524,
+    "sha256": "e3eba6a0f90c9dcdf59c57ab6983cd11186dc06587d8975a3ce7f48d32475fa9"
+  },
+  "original.tar.gz": {
+    "url": "https://codeload.github.com/CUHK-ARISE/SWE-Chain/tar.gz/1cd84f09e41db06d8569d90355fc774d7f494eea",
+    "bytes": 58120167,
+    "sha256": "0cbbc47e292f9194d79d0ba38a28b7d92939d6764a294bfe42b2fccbdd41de60"
+  }
+}
