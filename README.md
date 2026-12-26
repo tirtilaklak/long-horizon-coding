@@ -2,7 +2,7 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0
 
-[Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Accessible text](paper.md) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
+[Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Accessible text](paper.md) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
 
 Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests changed status. A switch test began passing. A reset-shape test began failing. One step later both passed.
 
@@ -32,6 +32,8 @@ Each run counts once. **75 of 345 (21.7%)** contained a loss under the matching 
 These are recorded outcomes. A timeout can fail a call. We have no causal estimate of software defects and no basis to revise the original leaderboard. The score implementation is pinned. The exact provenance of Figure 6 is still open. This study has not been peer reviewed.
 
 ## Check the tables offline
+
+For a small offline copy, [download the tables and verifier](https://sciencetostartup.com/research/when-the-pass-count-holds/data/Long-Horizon-Coding-Dataset.zip). The ZIP contains the SWE-CI data. The separate SWE-Chain analysis is in this repository.
 
 Use Python 3.11 or later. The first two commands need only the standard library. Keep assertions enabled.
 
