@@ -1,0 +1,17 @@
+test_bad_middle_log_neither_duplicates_nor_shifts_results (test_summarize.TestSummarize.test_bad_middle_log_neither_duplicates_nor_shifts_results) ... ok
+test_first_log_missing (test_summarize.TestSummarize.test_first_log_missing) ... ok
+test_no_valid_logs (test_summarize.TestSummarize.test_no_valid_logs) ... ok
+test_valid_logs_are_unchanged (test_summarize.TestSummarize.test_valid_logs_are_unchanged) ... ok
+test_absent_and_skipped_are_unobserved (test_transitions.TestTransitions.test_absent_and_skipped_are_unobserved) ... ok
+test_bad_reports_in_every_position (test_transitions.TestTransitions.test_bad_reports_in_every_position) ... ok
+test_bad_stages_are_unobserved (test_transitions.TestTransitions.test_bad_stages_are_unobserved) ... ok
+test_flat_count_with_order_reversed_and_recovery (test_transitions.TestTransitions.test_flat_count_with_order_reversed_and_recovery) ... ok
+test_mixed_coverage_and_abnormal_teardown (test_transitions.TestTransitions.test_mixed_coverage_and_abnormal_teardown) ... ok
+test_reference_exclusions_and_last_step (test_transitions.TestTransitions.test_reference_exclusions_and_last_step) ... ok
+test_reject_duplicate_id (test_transitions.TestTransitions.test_reject_duplicate_id) ... ok
+test_reject_invalid_exit_and_incomplete_report (test_transitions.TestTransitions.test_reject_invalid_exit_and_incomplete_report) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.035s
+
+OK

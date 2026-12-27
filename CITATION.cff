@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this working paper and the exact commit used for the analysis."
 title: "When the Pass Count Holds"
 type: software
-version: "1.0"
+version: "1.1.0"
 date-released: "2026-12-26"
 authors:
   - family-names: Ozdem

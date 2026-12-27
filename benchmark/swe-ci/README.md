@@ -49,8 +49,10 @@ python "$PATCHDIR/cli_example.py"
 
 For the optional archive check, download the linked 946,603,799-byte file and pass its path to `python "$PATCHDIR/archive_example.py" /path/to/claude-opus-4.6.tar.zst`. If testing only patch 01, omit this step. If testing only patch 02, both summary runs are expected to be identical.
 
-**Validation.** Both patches were checked individually. We then applied both to an unmodified copy of the pinned revision and [ran all ten tests](evidence/tests.txt) on CPython 3.12.16. No Docker run, model API or full evaluation was used.
+**Validation in checker 1.1.0.** Patch 01 is unchanged. Patch 02 now rejects interrupted reports, missing rows, inconsistent categories, blank IDs and duplicate IDs at every supplied position. A skip or abnormal stage stays unobserved in a valid report. The number of prior passes in scope must equal retained passes plus failed calls plus unobserved results. The [combined run](evidence/tests-1.1.0.txt) covers the original ten tests and two additional cases. From the analysis checkout, run `PYTHONPATH=. python tests/test_contract.py /path/to/patched/SWE-CI` for the shared reader fixtures.
 
-**Replication request.** Maintainers can compare a partial run against the same run after restoring its missing log. Report the number of available tasks and any mismatched IDs in [the study’s issue tracker](https://github.com/tirtilaklak/long-horizon-coding/issues). Omit raw transcripts and credentials.
+**Original validation.** Both patches were checked individually. We then applied both to an unmodified copy of the pinned revision and [ran all ten tests](evidence/tests.txt) on CPython 3.12.16. No Docker run, model API or full evaluation was used.
+
+**Replication request.** Maintainers can compare a partial run against the same run after restoring its missing log. Report the number of available tasks and any mismatched IDs in [the study’s issue tracker](https://github.com/tirtilaklak/long-horizon-coding/issues/new?template=replication.yml). Omit raw transcripts and credentials.
 
 **Attribution.** SWE-CI is by Jialong Chen and coauthors. The patches contain modified lines and context from the linked Apache-2.0 repository. This directory uses the included [Apache License 2.0](LICENSE). AI assistance was used for implementation, tests and documentation.

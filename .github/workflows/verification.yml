@@ -1,0 +1,63 @@
+name: Release verification
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      archives:
+        description: Rebuild from all five public archives (4.28 GB)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Verify checkout, unpacked ZIP and corruption diagnostics
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libarchive13t64
+          python -m pip install -r requirements.txt
+          python verify.py
+          python -O verify.py
+          python chain/audit_chain.py
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s chain -v
+          python package.py "$RUNNER_TEMP/download" --unpack "$RUNNER_TEMP/mirror"
+          (cd "$RUNNER_TEMP/download" && sha256sum --check *.zip.sha256)
+          (cd "$RUNNER_TEMP/mirror" && python verify.py && python -O verify.py)
+      - name: Test each proposal on its own and both together
+        run: |
+          (cd benchmark/swe-ci && sha256sum --check checksums.sha256)
+          base=b2a0620f0168a5a89681be7919a98d9a49ab22af
+          git clone --quiet https://github.com/SKYLENAGE-AI/SWE-CI.git "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" checkout --detach "$base"
+          python -m pip install -r "$RUNNER_TEMP/upstream/requirements.txt"
+          for patch in 01 02 both; do
+            work="$RUNNER_TEMP/check-$patch"
+            git -C "$RUNNER_TEMP/upstream" worktree add --detach "$work" "$base"
+            glob="$patch"
+            if [ "$patch" = both ]; then glob=""; fi
+            git -C "$work" apply --check "$PWD/benchmark/swe-ci/$glob"*.patch
+            git -C "$work" apply "$PWD/benchmark/swe-ci/$glob"*.patch
+            (cd "$work" && PYTHONPATH=src python -m unittest discover -s tests -v)
+            if [ "$patch" != 01 ]; then PYTHONPATH=. python tests/test_contract.py "$work"; fi
+          done
+      - name: Rebuild and compare original tables and supplement
+        if: github.event_name == 'workflow_dispatch' && inputs.archives
+        run: |
+          python fetch.py data
+          python scan.py data/*.tar.zst
+          python audit.py data --output rebuilt --raw-counts "$RUNNER_TEMP/raw_counts.csv"
+          diff -ru results rebuilt
+          cmp supplement/raw_counts.csv "$RUNNER_TEMP/raw_counts.csv"

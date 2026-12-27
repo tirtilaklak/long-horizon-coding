@@ -1,4 +1,5 @@
 import unittest
+from collections import Counter
 from audit import score, witness, valid
 from paired_report import compare
 from scan import compact
@@ -13,8 +14,8 @@ def report(*kinds):
         tests.append(row)
     return dict(
         tests=tests,
-        summary=dict(total=len(kinds), passed=kinds.count("passed")),
-        exitcode=1,
+        summary=dict(total=len(kinds), **Counter(kinds)),
+        exitcode=int("failed" in kinds),
     )
 
 

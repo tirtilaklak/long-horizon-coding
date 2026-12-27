@@ -4,6 +4,8 @@ import argparse, csv, gzip, hashlib, json
 from pathlib import Path
 
 from itertools import pairwise
+from collections import Counter
+from paired_report import validate_counts
 from scan import MANIFEST, ROOT
 import orjson
 
@@ -24,26 +26,40 @@ def passed(report):
 
 
 def valid(report):
-    if report.get("exitcode") not in (0, 1) or report["duplicate"]:
-        raise ValueError("unreliable report or repeated ID")
-    s = report["summary"]
-    if len(report["tests"]) != s["total"] or any(
-        s.get(k, 0) != v for k, v in report["counts"].items()
-    ):
-        raise ValueError("test outcomes disagree with report totals")
+    """Check the compacted outcomes independently of the archived summary."""
+    if not isinstance(report, dict) or not isinstance(report.get("tests"), dict):
+        raise ValueError("missing compact test records")
+    if type(report.get("duplicate")) is not int or report["duplicate"] != 0:
+        raise ValueError("duplicate or unverifiable node ID")
+    counts = Counter()
+    for name, status in report["tests"].items():
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("expected a nonblank node ID")
+        if not isinstance(status, str) or not status.strip():
+            raise ValueError("missing test outcome")
+        counts[{"P": "passed", "F": "failed"}.get(status, status)] += 1
+    if dict(counts) != report.get("counts"):
+        raise ValueError("compact outcome counts disagree with test rows")
+    validate_counts(report.get("exitcode"), report.get("summary"), counts)
 
 
 def align(d):
     """Match retained states in order. No report is imputed for a failed attempt."""
     target = d["target"]
-    valid(target)
+    try:
+        valid(target)
+    except ValueError as exc:
+        raise ValueError(f"target report: {exc}") from exc
     tp = passed(target)
     names = sorted(n for n, r in d.items() if n.startswith("Iter_") and "tests" in r)
     good = [i for i, r in enumerate(d["log"]) if r["gap"] != -1]
     pairs = []
     for i, name in zip(good, names, strict=True):
         row, rep = d["log"][i], d[name]
-        valid(rep)
+        try:
+            valid(rep)
+        except ValueError as exc:
+            raise ValueError(f"{name} report: {exc}") from exc
         if row["pytest"] != rep["summary"] or row["gap"] != len(tp - passed(rep)):
             raise ValueError("cannot link iteration to report")
         pairs.append((i, name, rep))
@@ -197,9 +213,9 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
-def main(data, out):
+def main(data, out, raw_counts=None):
     out.mkdir(parents=True, exist_ok=True)
-    rows, events = [], []
+    rows, events, sequences = [], [], []
     stats = {}
     for file in sorted(MANIFEST):
         model = file.removesuffix(".tar.zst")
@@ -212,6 +228,14 @@ def main(data, out):
                 r, w = audit(model, task, d)
             except Exception as e:
                 raise ValueError(f"{model} {task}") from e
+            if raw_counts is not None:
+                log = d["log"]
+                sequences.append(dict(
+                    model=model,
+                    task=task,
+                    raw_counts=" ".join(str(row["pytest"].get("passed", 0)) for row in log),
+                    gaps=" ".join(str(row["gap"]) for row in log),
+                ))
             cohort.append(r)
             events.extend(w)
         if len(cohort) != 100 or (
@@ -232,6 +256,9 @@ def main(data, out):
         if not r["zero"]:
             for key in "paired stable_pairs any_call strict events tree_loss fixed_path reference_path initial_loss unrecovered increasing flat".split():
                 r[key] = ""
+    if raw_counts is not None:
+        raw_counts.parent.mkdir(parents=True, exist_ok=True)
+        write_csv(raw_counts, sequences)
     write_csv(out / "runs.csv", rows)
     write_csv(out / "witnesses.csv", events)
     write_csv(out / "leave_one_out.csv", dropped)
@@ -244,5 +271,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("data", type=Path)
     p.add_argument("--output", type=Path, default=ROOT / "results")
+    p.add_argument("--raw-counts", type=Path, help="Separate CSV of uncapped totals and logged gaps")
     args = p.parse_args()
-    main(args.data, args.output)
+    main(args.data, args.output, args.raw_counts)

@@ -1,0 +1,44 @@
+name: Replication or discrepancy
+description: Report a rerun of the ledger checks, archive analysis or test comparison.
+title: "[Replication] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Remove private logs, transcripts, credentials, local paths and identifying information. A small synthetic example is welcome.
+  - type: input
+    id: release
+    attributes:
+      label: Release and input
+      description: Give the release tag or full commit and the public input name and SHA-256.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include operating system, Python version and relevant dependency versions.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: Show the smallest safe command that reproduces the result.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result and coverage
+      description: Include counts, denominators and missing observations. For a build, include the table digests.
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: Discrepancy
+      description: What differed from the expected result? Write "Matched" for a successful replication.
+    validations:
+      required: true

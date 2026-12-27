@@ -51,9 +51,11 @@ The [version 1 paper](https://doi.org/10.5281/zenodo.25668982) and [original ana
 
 ## Check the tables offline
 
-For a small offline copy, [download the tables and verifier](https://sciencetostartup.com/research/when-the-pass-count-holds/data/Long-Horizon-Coding-Dataset.zip). The ZIP contains the SWE-CI data. The separate SWE-Chain analysis is in this repository.
+[Download checker 1.1.0 and the SWE-CI tables](https://github.com/tirtilaklak/long-horizon-coding/releases/download/v1.1.0/swe-ci-test-transitions-1.1.0.zip) · [Release checksums](https://github.com/tirtilaklak/long-horizon-coding/releases/download/v1.1.0/SHA256SUMS) · [Exact version 2 manuscript commit](https://github.com/tirtilaklak/long-horizon-coding/tree/9b95381555d1eaf822179a205a5009efcba5f21d)
 
-Use Python 3.11 or later. The first two commands need only the standard library. Keep assertions enabled.
+The first checker missed six kinds of damage, including impossible pairs of attempts and an empty summary. The [new checker](docs/verification.md) verifies a pinned inventory and reconciles the contents separately. All four original tables are unchanged. A new [supplement](supplement/raw_counts.csv) gives the sequences needed to check the raw growth flags. Keep the [original download](https://sciencetostartup.com/research/when-the-pass-count-holds/data/Long-Horizon-Coding-Dataset.zip) for provenance.
+
+Use Python 3.11 or later. After checking the ZIP digest against the release, unpack it and run the first command. The second command checks the separate SWE-Chain supplement in this repository. Both use only the standard library.
 
 ```sh
 python verify.py
@@ -74,8 +76,9 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s chain -v
 python fetch.py data
 python scan.py data/*.tar.zst
-python audit.py data --output rebuilt
+python audit.py data --output rebuilt --raw-counts rebuilt_counts.csv
 diff -ru results rebuilt
+cmp supplement/raw_counts.csv rebuilt_counts.csv
 python case.py data
 python chain/audit_chain.py --download
 ```
@@ -98,12 +101,12 @@ We submitted both patches upstream in [pull request 7](https://github.com/SKYLEN
 python paired_report.py before.json after.json --target target.json
 ```
 
-Use pytest-json-report documents with per-test stages. The small reporting tool counts retained IDs, failed calls and missing follow-up. It rejects duplicate IDs. It cannot verify file bytes from reports alone. The full study additionally requires file hashes and a stable roster. Keep the existing score alongside any new report.
+Use pytest-json-report documents with per-test stages. The small reporting tool counts retained IDs, failed calls and missing follow-up. Every input, including the target, must have a complete summary and unique, nonblank IDs. Missing tests, skips and abnormal phases in valid reports count as unobserved. The three counts sum to the earlier passes in scope. It cannot verify file bytes from reports alone. The full study additionally requires file hashes and a stable roster. Keep the existing score alongside any new report.
 
 The [SWE-Chain supplement](chain/) explains what can still be inferred when only counts survive. Its bounds are conditional on a common test universe. Its denominators and outcomes differ from those of SWE-CI.
 
 ## Replications and corrections
 
-Please [open an issue](https://github.com/tirtilaklak/long-horizon-coding/issues) to replicate another archive. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
+Please [report a replication or discrepancy](https://github.com/tirtilaklak/long-horizon-coding/issues/new?template=replication.yml). A matching run is useful too. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
 
 Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction, analyzed the evidence with Claude Code and OpenAI Codex, and takes responsibility for the findings. Codex agents designed and ran the analyses and drafted the manuscript. Claude reviewed earlier proposals.

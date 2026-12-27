@@ -17,3 +17,9 @@ One row per qualifying run, step and test. before and after index adjacent archi
 results/leave_one_out.csv omits one repository across all models. Each row gives the remaining numerator strict and denominator zero. results/summary.json contains all runs and each archive. The restricted counts raw_monotone, rising, single_step, fixed_path and reference_path are all conditional on zero. Their matching numerators are raw_losses, rising_losses, single_losses, fixed_losses and reference_losses. zrr_losses counts losses in ZRR runs. Counts over missing observations are never inferred.
 
 The 95 adjacent pairs without stable rosters cannot establish a primary event. Even a pair with stable IDs can contain skips. A zero outcome says no qualifying witness was observed. It does not certify preservation.
+
+## supplement/raw_counts.csv
+
+Checker 1.1.0 adds one row for each model and task pair. Both sequences start at baseline and end at the last recorded attempt. The raw_counts column gives the logged pytest pass totals before clipping. A missing pass field contributes zero under the scoring rule. The gaps column preserves the logged gap, including −1 when unavailable. These numbers do not reconstruct which tests ran.
+
+The cap equals the first pass count plus the first gap. Clip each total at the cap to reproduce counts. Compare raw_counts directly to compute the two raw trend flags. Clipping alone can conceal a decrease.
