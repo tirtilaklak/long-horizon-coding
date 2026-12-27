@@ -1,8 +1,8 @@
 # When the Pass Count Holds
 
-**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 1.0 · [DOI 10.5281/zenodo.25668982](https://doi.org/10.5281/zenodo.25668982)
+**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 2.0 · [DOI 10.5281/zenodo.25675714](https://doi.org/10.5281/zenodo.25675714)
 
-[Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Accessible text](paper.md) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
+[Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Full text and tables](paper.md) · [LaTeX source](manuscript/) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
 
 On Hugging Face, [explore all 500 runs](https://huggingface.co/datasets/muse26/swe-ci-test-transitions) or [try the Amaranth and Bake exercises](https://huggingface.co/spaces/muse26/long-horizon-coding).
 
@@ -14,13 +14,13 @@ Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests 
 | Reset shape | Pass | Fail | Pass |
 | Total passes | 595 | 595 | 596 |
 
-## Twenty edits at 82 out of 84
+## Twenty attempts at 82 out of 84
 
-In [one run on Bake](examples/bake/), the same 80 tests passed throughout. The other four switched sides on every edit after the first. The Python files at edit 19 match those at edit 9 byte for byte. On the same task, another agent made a similar swap at 82 and passed all 84 tests one edit later.
+In [one run on Bake](examples/bake/), the same 80 tests passed on every attempt after baseline. The other four switched sides between attempts. The Python files at attempt 19 match those at attempt 9 byte for byte. On the same task, another agent made a similar swap at 82 and passed all 84 tests one attempt later.
 
 [Compare the 51 reports](examples/bake/stages.csv) · [See the actual assertion differences](examples/bake/mismatches.csv) · [Rebuild both tables](examples/bake/bake.py)
 
-[The 85th test](examples/bake/probe/) adds a new target to an existing test input. Both solutions passed the original 84 tests. Only one changed the indentation of a command that we left untouched. The supplement includes the five input variants and the outputs for both isolated rules.
+Both the reference and the final Opus snapshot passed all 84 tests. We [compared their indentation rules in isolation](examples/bake/probe/). When we added a second target with a command of its own, the Opus rule changed the indentation of an earlier line. The reference rule left that line alone. The supplement includes all five inputs and ten outputs.
 
 ## What we checked
 
@@ -40,6 +40,14 @@ We examined 500 runs across the same 100 tasks in five [released trajectory arch
 Each run counts once. **75 of 345 (21.7%)** contained a loss under the matching rule. We required the same full pytest ID, identical adjacent ID sets, passing setup and teardown, a passing call followed by a failed call, matching file hashes in both states and target, and a normal target pass. Of 280 runs with strictly rising raw totals, 45 also contained a loss. The two affected runs with outstanding failures concern the same Bake task.
 
 These are recorded outcomes. A timeout can fail a call. We have no causal estimate of software defects and no basis to revise the original leaderboard. The score implementation is pinned. The exact provenance of Figure 6 is still open. This study has not been peer reviewed.
+
+## What changed in version 2
+
+We traced 246 affected tests to the start and end of their runs, counting each test once per run. In 193 cases the test passed at both endpoints. Comparing those endpoints alone would miss every failure in between.
+
+The revision also combines the strictest count and test stability checks. In 239 runs the raw total rose at every step, and the test roster and Python files under `tests/` matched throughout, including the target. We found a loss in 42 of them. The paper now includes the Bake comparison above.
+
+The [version 1 paper](https://doi.org/10.5281/zenodo.25668982) and [original analysis](https://github.com/tirtilaklak/long-horizon-coding/tree/494059a819d047d50055e3583a816d93f440d336) remain available. Both versions use the same data and primary event definition. [Build the PDF and figures](manuscript/) from the tables here.
 
 ## Check the tables offline
 
@@ -82,7 +90,7 @@ An unreadable iteration log can leave the previous task’s numbers in the summa
 
 [Patch 02](benchmark/swe-ci/02-test-transitions.patch) adds an optional test-level comparison. In the Amaranth example, it reports 594 retained passes and one failed call among the previous 595. The reset test passed again in the next report.
 
-Both patches apply to the pinned upstream revision. [Reproduction instructions and test outputs](benchmark/swe-ci/) are included. These are proposals. The example with a malformed log is synthetic. It gives no reason to revise the historical leaderboard.
+We submitted both patches upstream in [pull request 7](https://github.com/SKYLENAGE-AI/SWE-CI/pull/7) and [pull request 8](https://github.com/SKYLENAGE-AI/SWE-CI/pull/8). Both apply to the pinned upstream revision. [Reproduction instructions and test outputs](benchmark/swe-ci/) are included. These are proposals. The example with a malformed log is synthetic. It gives no reason to revise the historical leaderboard.
 
 ## Add a paired check
 
@@ -98,4 +106,4 @@ The [SWE-Chain supplement](chain/) explains what can still be inferred when only
 
 Please [open an issue](https://github.com/tirtilaklak/long-horizon-coding/issues) to replicate another archive. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
 
-Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction. OpenAI Codex agents wrote and ran the analysis and drafted the report. Claude reviewed earlier proposals.
+Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction, analyzed the evidence with Claude Code and OpenAI Codex, and takes responsibility for the findings. Codex agents designed and ran the analyses and drafted the manuscript. Claude reviewed earlier proposals.

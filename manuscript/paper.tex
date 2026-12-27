@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz,tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\definecolor{ink}{HTML}{19374D}
+\definecolor{sea}{HTML}{08756C}
+\definecolor{rust}{HTML}{AD501C}
+\definecolor{linkblue}{HTML}{164992}
+\usepackage[colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,
+pdftitle={When the Pass Count Holds},pdfauthor={Musa Emin Ozdem},
+pdfsubject={A test-level audit of long-horizon coding agents in SWE-CI},
+pdfkeywords={software testing, coding agents, SWE-CI, continuous integration, regression testing}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\bibsep}{5pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\renewcommand{\topfraction}{0.87}
+\renewcommand{\bottomfraction}{0.78}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.70}
+\title{\vspace{-3em}When the Pass Count Holds\\[4pt]
+\large A test-level audit of long-horizon coding agents in SWE-CI}
+\author{Musa Emin Ozdem\\[-1pt]\normalsize ScienceToStartup\quad
+\href{https://orcid.org/0009-0002-9130-9101}{\small ORCID 0009-0002-9130-9101}}
+\date{\normalsize 26 December 2026\quad $\cdot$\quad Working paper, version 2}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+A reviewer comparing two successive versions of the Amaranth hardware description library would have seen 595 passes and 149 failures in each test report. The reviewer could also have opened the reports and matched the 744 test names. Exactly two outcomes changed. A test for a switch over an enumeration began passing. A test for the shape of a reset value went from passing to failing. On the following attempt, both passed (Table~\ref{tab:amaranth}).
+
+The distinction matters if a developer takes the intermediate version as a starting point. Reviewing only a change in the total would give the developer no reason to inspect the reset test. Reviewing only the last version would show a pass. The same reports thus support two correct observations about the run, one about progress and another about the behavior of a particular check.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Amaranth, Claude Opus 4.6 & Attempt 2 & Attempt 3 & Attempt 4\\
+\midrule
+Switch over an enumeration & Fail & Pass & Pass\\
+Shape of the reset value & Pass & Fail & Pass\\
+\midrule
+Total passing & 595 & 595 & 596\\
+Total failing & 149 & 149 & 148\\
+\bottomrule
+\end{tabular}
+\caption{A change of membership at a fixed total. Of the 595 tests passing at attempt 2, 594 still passed at attempt 3. All three reports contain the same 744 identifiers. The same two test files match the target snapshot byte for byte.}
+\label{tab:amaranth}
+\end{table}
+
+We ask how often a test that passed subsequently failed within a run for which SWE-CI's public summary function records no decline in the pass count. We also ask which of those tests passed at the end. The first question determines how often a reviewer could find contrary evidence in the individual results. The second distinguishes a transient observation from a failure still present in the version the agent left behind.
+
+We address both questions by joining the iteration logs to the test reports and source files in five released archives. The main result is a conditional frequency over a finite collection of runs. We then use two different kinds of evidence to examine what this comparison leaves open. A follow-up on Bake tests a behavior outside the recorded suite. In SWE-Chain, where we have group totals in place of paired test identities, we derive bounds on what the summaries alone can establish.
+
+\input{related}
+
+\section{Study design and measurement}
+\subsection{Sampling frame and units}
+
+The \href{https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD}{SWE-CI trajectory release} contains compressed archives of iteration logs, repository snapshots and test reports. We chose the five smallest files by compressed size in the v1 iFlow TDD directory at revision \texttt{8069ce71}. The combined download was 4,279,880,166 bytes. This rule limited the cost of reproducing the analysis. It can favor shorter histories and repositories with smaller snapshots. We used every task in the selected files.
+
+Each archive contains the same 100 task identifiers from 68 repositories. A \emph{run} is one archive on one task. An \emph{attempt} follows the baseline and supplies at most one subsequent evaluation. A \emph{pair} joins adjacent observations within a run. A single pair can contain several changed tests. We distinguish an event on one such pair from a distinct test within a run, since the same test can lose a pass repeatedly.
+
+The study is retrospective. We inspected the scoring implementation and a sample report before writing the \href{https://github.com/tirtilaklak/long-horizon-coding/blob/375102c976424eaf12a435d5ddf1eb1924e5556a/docs/protocol.md}{analysis plan}. We used the Opus 4.6 archive to develop the checks. The repeated task identifiers in the other archives preclude treating those archives as independent validation samples.
+
+\subsection{The public count rule}
+For a given run let \(P_t\) contain the test identifiers reported as passing at step \(t\), with \(t=0\) the starting version. Let \(T\) contain the passing identifiers of the separate target revision. The runner computes the initial gap as \(|T\setminus P_0|\). The summary therefore uses the cap
+\begin{equation}
+ C=|P_0|+|T\setminus P_0|=|P_0\cup T|.
+ \label{eq:cap}
+\end{equation}
+The cap can exceed \(|T|\) if a test passes initially but does not pass in the target. We reconstruct it from the initial log entry. For the untruncated logged count \(p_t\), with a missing pass field read as zero, the summary uses \(c_0=p_0\) and \(c_t=\min(C,\max(0,p_t))\) thereafter. We retain at most the first 20 attempts. If there are fewer, the public code repeats the final value. This cannot change either the maximum or whether the series ever fell. We omit the padding from the paired analysis.
+
+Write \(Z_r=1\) for a run \(r\) if \(c_t\geq c_{t-1}\) at every step. This is the public \texttt{Zero\_reg.} flag. The stricter \texttt{ZRR} flag also requires the maximum to equal \(C\). Both refer here to the implementation pinned at \texttt{b2a0620f} \citep{skylenage2026scorer}.
+
+Even without clipping, two pass counts do not identify which tests persisted. Suppose the same \(N\) tests each receive one binary verdict at both steps. Let \(G_t=|P_t\setminus P_{t-1}|\) and \(L_t=|P_{t-1}\setminus P_t|\). Then
+\begin{equation}
+ p_t-p_{t-1}=G_t-L_t,\qquad
+ \max(0,p_{t-1}-p_t)\leq L_t\leq\min(p_{t-1},N-p_t).
+ \label{eq:bounds}
+\end{equation}
+The lower bound follows by retaining as many of the prior passes as possible. For the upper bound we let as many of the prior passes fail as the new total permits. For attempts 2 and 3 in Table~\ref{tab:amaranth} these bounds permit any integer from 0 to 149. The matched reports give exactly one. Actual reports can also contain skipped tests or setup errors. We require direct evidence of a failed call before recording a loss.
+
+\subsection{Linking logs, reports and source files}
+For each eligible run we order the iteration directories by their recorded index. We require one report for each retained log entry, an exact match to its test summary and agreement between the logged gap and the number of target passes absent from the current passing set. The target report supplies an external comparison within the task. It is never appended as another agent attempt.
+
+We check that the report has a test runner exit status of 0 or 1, contains unique full pytest node identifiers, and agrees with its own total and outcome counts. The identifier includes the file path, class, function name and parameterization where present. A normal pass or failure requires successful setup and teardown and a call result matching the overall verdict. If the setup failed, for example, the report supplies no evidence that the assertion failed.
+
+A primary event at \(t\) requires a normal pass at \(t-1\) followed by a normal failed call on the same identifier at \(t\). The two reports must contain identical sets of identifiers. The containing Python test file must have the same SHA-256 digest in both snapshots and in the target. Finally, the test must pass normally in the target. Matching the test file reduces the chance of comparing different assertions under the same name. A fixture, dependency or runtime condition can still change outside that file.
+
+Let \(W_{rt}\) denote the set of identifiers that meet these conditions and \(W_r=\bigcup_t W_{rt}\). Our primary summary is
+\begin{equation}
+ \widehat q=\frac{\sum_r Z_r\,\mathbf{1}\{|W_r|>0\}}{\sum_r Z_r}.
+ \label{eq:primary}
+\end{equation}
+We evaluate \(W_r\) only for eligible runs. A blank field in the released ledger means that the outcome was outside the comparison. We call a run fully recovered if every member of its nonempty \(W_r\) has a normal passing call at its last recorded step. A test may recover and fail again before that step.
+
+\subsection{Coverage}
+The 500 runs contain 2,917 attempts after baseline. Of these, 385 have a gap of \(-1\), the runner's marker for an attempt without a retained evaluation. None occurs in the 345 eligible runs. We matched 1,481 baseline and attempt reports for those runs and checked 345 separate target reports. This yields 1,136 adjacent pairs, of which 1,041 have identical rosters. The remaining 95 span 51 runs. In 14 runs no pair has an identical roster. These runs remain in the denominator of Equation~\eqref{eq:primary}. A zero therefore means we found no qualifying loss under the rule. It offers no assurance about an unobserved transition.
+
+\input{results}
+\input{bake}
+\input{chain}
+\input{discussion}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\input{refs}
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\input{reproduction}
+\end{document}

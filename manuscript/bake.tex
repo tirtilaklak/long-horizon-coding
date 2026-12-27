@@ -1,0 +1,44 @@
+\section{A follow-up on Bake's indentation rule}
+\label{sec:bake}
+
+Both runs in which a lost pass remained unresolved at the final observation came from the same SWE-CI task on Bake, a Makefile formatter \citep{chen2026sweci}. A third run on that task recovered every lost pass and finished with all 84 tests passing. We selected these three histories after examining the audit results. The first two illustrate what the event count measures. The third lets us ask whether two implementations that pass the same suite agree on a small extension of an existing test.
+
+\subsection{Repeated losses on the same tests}
+
+Qwen3.7-Max and GLM-5.1 each began with 72 passes and recorded 82 passes on all 20 subsequent attempts. In the Qwen run, 80 tests passed on every attempt after baseline. The remaining four formed two pairs. On odd attempts two unit tests passed and two whole-file comparisons failed. On even attempts the outcomes reversed. Each of the 19 transitions between attempts therefore contributed two losses, for 38 events on four distinct tests. The 31 Python files at attempt 9 recurred byte for byte at every odd attempt through 19.
+
+\input{bakefigure}
+
+Figure~\ref{fig:bake} compares the Qwen history with the shorter Opus run. GLM recorded 40 losses, including two on the transition from baseline to the first attempt. Even identical sets of failing tests can conceal a change. At attempts 6 and 8 the same two whole-file comparisons failed. In the fixture for comments and documentation, the first reported difference at attempt 6 was an extra tab before a copy command on line 41. At attempt 8 it was a missing tab before a comment on line 37. A first difference identifies where a comparison diverged. It provides no assurance that the remaining lines matched.
+
+The two pairs in the Qwen run impose different requirements on eight leading spaces. At a tab width of four, the unit tests expect the conversion rule to produce two tabs. The whole-file fixtures expect one tab before a copy command. In the reference implementation, a validation rule runs before conversion and replaces the leading spaces of a command missing its initial tab with a single tab. The unit tests call the conversion rule directly and bypass validation.
+
+\subsection{A second target in a passing implementation}
+
+Claude Opus 4.6 passed 82 tests at attempts 3 and 4, exchanging the same two pairs of failures. At attempt 5 it passed all 84. Among the archived Python files, only \texttt{tabs.py} changed between attempts 4 and 5. The new conversion rule examines groups of consecutive commands across the file. For the inputs below, it assigns one tab to the eight-space line when there are multiple groups and the smallest positive indentation divisible by four is four spaces. This dependence suggested a test of whether appending an unrelated target changes the formatting of an earlier command.
+
+We used a three-line input from a unit test. The line \texttt{target:} precedes \texttt{echo~'hello'} and \texttt{echo~'world'}, indented by four and eight spaces respectively. We held those lines fixed and set the tab width to four. Each variant appends lines to a fresh copy of the original. We measured the number of leading tabs on the original \texttt{world} line.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Appended lines & Spaces before \texttt{goodbye} & Opus, attempt 5 & Reference \\
+\midrule
+None & --- & 2 & 2 \\
+\texttt{other:} alone & --- & 2 & 2 \\
+Command under \texttt{target:} & 4 & 2 & 2 \\
+\texttt{other:} and command & 4 & 1 & 2 \\
+\texttt{other:} and command & 8 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{Leading tabs on the unchanged \texttt{echo~'world'} line after conversion. The appended command is \texttt{echo~'goodbye'}. The second column gives its input indentation in spaces. The last two columns give measured output counts in tabs.}
+\label{tab:bake-probe}
+\end{table}
+
+Adding the target name alone left the earlier line unchanged, as did adding a command to the original target. Giving the new target its own command reduced the earlier indentation by one tab in the Opus implementation, whether the new command began with four or eight spaces (Table~\ref{tab:bake-probe}). The reference retained two tabs throughout.
+
+The \href{https://github.com/tirtilaklak/long-horizon-coding/tree/47139cfa5fe3d4da0ab30adb0dda48228267f275/examples/bake/probe}{reproduction package} records all ten outputs. Its harness checks the archive and source file digests before executing selected methods from each snapshot's tab rule and line classification helpers in isolation. We did not replay the full formatter or execute the Makefiles. An earlier formatting stage could change the input reaching the rule.
+
+We devised this probe after reading the passing solution. Preserving the earlier command's indentation is a proposed requirement whose applicability a maintainer would need to establish. The observed difference leaves both archived scores at 84 and contributes no events to the audit. These five related inputs provide no estimate of how often the implementations disagree on other files.

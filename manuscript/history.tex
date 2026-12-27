@@ -1,0 +1,55 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,inner sep=0pt,text=ink]
+\node[anchor=west,font=\sffamily\small\bfseries] at (0,142) {A\quad Runs with a loss by length};
+\node[anchor=west,font=\sffamily\small\bfseries] at (245,142) {B\quad Endpoints of affected tests};
+\node[anchor=west] at (0,121) {Attempts};
+\node[anchor=west] at (48,121) {Share of runs};
+\node[anchor=east] at (217,121) {Runs};
+\foreach \p in {0,20,40,60}{
+\draw[black!15] (48+1.8*\p,10) -- (48+1.8*\p,110);
+\node at (48+1.8*\p,0) {\p\%};}
+\node at (375,120) {Final observation};
+\node at (342,103) {Pass};
+\node at (410,103) {No pass};
+\node[anchor=east] at (304,75) {Pass};
+\node[anchor=east] at (304,35) {No pass};
+\node[rotate=90] at (252,55) {Initial};
+
+\node[anchor=east] at (30,102) {1};
+\draw[line width=1.6pt,sea] (48,102) -- (48.000,102);
+\fill[sea] (48.000,102) circle (2.8pt);
+\node[anchor=east] at (217,102) {0/94};
+\node[anchor=east] at (30,85) {2};
+\draw[line width=1.6pt,sea] (48,85) -- (73.714,85);
+\fill[sea] (73.714,85) circle (2.8pt);
+\node[anchor=east] at (217,85) {15/105};
+\node[anchor=east] at (30,68) {3};
+\draw[line width=1.6pt,sea] (48,68) -- (109.967,68);
+\fill[sea] (109.967,68) circle (2.8pt);
+\node[anchor=east] at (217,68) {21/61};
+\node[anchor=east] at (30,51) {4};
+\draw[line width=1.6pt,sea] (48,51) -- (115.500,51);
+\fill[sea] (115.500,51) circle (2.8pt);
+\node[anchor=east] at (217,51) {9/24};
+\node[anchor=east] at (30,34) {5--6};
+\draw[line width=1.6pt,sea] (48,34) -- (132.000,34);
+\fill[sea] (132.000,34) circle (2.8pt);
+\node[anchor=east] at (217,34) {14/30};
+\node[anchor=east] at (30,17) {7--20};
+\draw[line width=1.6pt,sea] (48,17) -- (140.903,17);
+\fill[sea] (140.903,17) circle (2.8pt);
+\node[anchor=east] at (217,17) {16/31};
+\fill[ink] (309,56) rectangle (375,94);
+\node[font=\sffamily\large,text=white] at (342,75) {193};
+\fill[rust!13] (377,56) rectangle (443,94);
+\node[font=\sffamily\large,text=ink] at (410,75) {2};
+\fill[sea!25] (309,16) rectangle (375,54);
+\node[font=\sffamily\large,text=ink] at (342,35) {49};
+\fill[rust!13] (377,16) rectangle (443,54);
+\node[font=\sffamily\large,text=ink] at (410,35) {2};
+\node at (375,1) {246 distinct run--test pairs};
+\end{tikzpicture}
+\caption{The unit of observation changes between panels. A counts each of the 345 eligible runs once, grouped by the number of recorded attempts after baseline. B counts each affected test once per run, regardless of how often it lost a pass. A test has no pass when its report lacks a normal passing call at that endpoint. The four tests in the right column all ended with failed calls on Bake.}
+\label{fig:history}
+\end{figure}

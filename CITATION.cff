@@ -20,5 +20,6 @@ preferred-citation:
   institution:
     name: ScienceToStartup
   year: 2026
-  doi: "10.5281/zenodo.25668982"
+  version: "2.0"
+  doi: "10.5281/zenodo.25675714"
   url: "https://sciencetostartup.com/research/when-the-pass-count-holds/"

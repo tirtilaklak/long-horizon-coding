@@ -1,0 +1,22 @@
+\section{Implications for benchmark reporting}
+Consider a reviewer deciding whether to reuse attempt 3 of the Amaranth run. The 595 passes tell the reviewer how much of the suite passed. A second number, 594 retained passes, says that at least one prior success requires attention. The failed test's identifier gives the reviewer a place to start. The later pass at attempt 4 matters for someone considering the final version, while the earlier failure remains relevant to anyone reusing attempt 3.
+
+For each adjacent pair, let \(B\) be the tests with normal passing calls in the earlier report. In the next report, partition \(B\) into retained passes \(K\), normal failed calls \(F\), and tests \(U\) lacking a comparable result. The identity
+\begin{equation}
+ |B|=|K|+|F|+|U|
+\end{equation}
+provides a direct check on the report. A skipped test, a missing identifier and a setup failure all enter \(U\). We recommend recording the reason for each entry. The summary should also record whether the roster changed. Where source snapshots are available, it can state how many members of \(F\) satisfy the narrower file and target checks used here. At the end of the run, the evaluator can report the last observed status of each affected identifier.
+
+The accompanying \href{https://github.com/tirtilaklak/long-horizon-coding/blob/494059a819d047d50055e3583a816d93f440d336/paired_report.py}{comparison utility} implements the partition on ordinary pytest JSON reports. It reports a combined count for \(U\), rejects duplicate identifiers and can restrict the earlier set to tests that pass in a supplied target report. The utility has no source snapshots, so its failed-call count alone cannot reproduce the primary event definition. For a check that fails repeatedly, the first mismatching line or a short diagnostic can distinguish two different observations on the same identifier, as the Bake example illustrates.
+
+\section{Limitations and further tests}
+\paragraph{Attribution.} An observed change in a call result need not reflect a change in the software under test. Some diagnostics mention timeouts or cancellation. Even a reproducible change could be consistent with a revised requirement. We did not rerun the agents, assign causes to the 322 events or determine whether the affected behavior matters to users. The isolated Bake experiment answers a narrower question about one conversion rule.
+
+\paragraph{Selection.} We restricted the report join to runs with nondecreasing capped counts. We therefore cannot estimate the fraction of all losses that the flag misses, or determine how often a falling count corresponds to a particular failed call. The 155 other runs are outside the primary comparison. Missing reports can affect a count even when no test ran. Within the selected group, the strict roster and file checks also exclude changes a maintainer might reasonably want to inspect.
+
+\paragraph{Dependence.} Runs share tasks, tests in the same file can fail together and one test can alternate between outcomes. Treating events as independent software defects would give substantial weight to the two persistent Bake runs. Their 78 events account for 24.2\% of all events, but they contribute only two of the 75 affected runs. Neither figure estimates a model's probability of introducing a defect on a new task.
+
+\paragraph{A prospective check.} To estimate repeatability, a follow-up could freeze the two snapshots on each side of a sampled transition and specify the environment and test order in advance. Repeat each snapshot in clean environments, randomize which version runs first and retain setup, call and teardown separately. Include matched pairs with unchanged passing outcomes as controls. Record losses that recur only after the edit separately from those seen on both versions. A maintainer would still need to decide which observed changes violate a requirement. The present archive analysis supplies candidates for that study.
+
+\section{Conclusion}
+In five SWE-CI archives, the public count rule selected 345 runs. Matching test identities located a pass followed by a failed call in 75 of them. In 73, every affected test passed at the end. A reviewer interested in an intermediate version can recover information absent from both the count and the final report by keeping the identities of prior passes, their next outcomes and their last observed status. Once only group totals survive, even a complete count of passes and failures can leave that question unresolved.

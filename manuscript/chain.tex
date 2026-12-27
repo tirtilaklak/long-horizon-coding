@@ -1,0 +1,47 @@
+\section{What group counts establish in SWE-Chain}\label{sec:chain}
+
+A maintainer who keeps only the number of passes cannot look up the test that changed. A summary that separates tests by their earlier behavior can still establish that \emph{some} test lost a pass. We examine this possibility in SWE-Chain, where an agent upgrades a package across successive releases \citep{lam2026chain}. Within one upgrade we compare the initial implementation (Build) with its first recorded repair (Fix). A loss here means that a test scored as passing at Build received a failure or error at Fix.
+
+\subsection{Which repairs enter the comparison}
+
+The 108 evaluation files in the results archive at revision \texttt{ec34382f} contain 1,395 Builds. We matched each \texttt{fix\_1} record to its Build within the same chain and configuration directory, requiring both release versions to agree. This yielded 606 pairs covering 109 distinct upgrades. We exclude the 789 Builds without an explicit first repair. Carrying their scores forward would add 789 apparent ties without a second observation. Several configurations attempt the same upgrade, and successive upgrades inherit code. We report counts for these selected pairs without assuming independent trials.
+
+For each upgrade, let \(N\) count distinct test IDs that passed on the target release in the reference archive at revision \texttt{1cd84f09}. The published scorer marks a test as upgrade-related if the target test failed or errored on the previous reference release. It splits the other scored tests into passes and negatives on the code entering the upgrade. The first step uses the previous reference release. Later steps use the agent's prior code. We assume that both phases use the same reference IDs and the same prior comparison, so an ID keeps its group. Either phase may leave an ID unscored. Equal numbers of scored tests alone cannot establish that the IDs match.
+
+\subsection{Bounds with incomplete coverage}
+
+In group \(g\), write \(a_g,b_g\) for Build passes and negatives, and \(c_g,d_g\) for the corresponding Fix counts. Each ID has at most one verdict per phase. Let \(n_g\) be the group size and \(x_g\) the number of Build passes that turned negative. Each group needs at least \(m_g=\max(a_g+b_g,c_g+d_g)\) IDs. The union of the Build passes and Fix negatives contains \(a_g+d_g-x_g\) IDs, so
+\(n_g+x_g\geq\max(m_g,a_g+d_g)\).
+Summing over disjoint groups with \(\sum_g n_g\leq N\) gives the lower bound. A loss uses one member of each set, giving the upper bound.
+\begin{equation}
+\label{eq:chain-bounds}
+\max\!\left\{0,\ \sum_g\max(m_g,a_g+d_g)-N\right\}
+\ \leq\ \sum_g x_g\ \leq\ \sum_g\min(a_g,d_g).
+\end{equation}
+
+To see what the margins leave open, start each group with \(m_g\) IDs. Place the Build passes and Fix negatives as far apart as possible. Each extra ID assigned to a group with overlap removes one forced overlap, until the overlap vanishes or the \(N\) available IDs run out. For the other extreme, nest the smaller set inside the larger. In either construction the Build negatives fit outside the Build passes, and the Fix passes fit outside the Fix negatives. Thus each endpoint is attainable using only these margins and the total capacity. Additional information about individual IDs could narrow the range.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fix passes vs.\ Build & Pairs & Forced & Ruled out & Unresolved \\
+\midrule
+Higher    & 223 & 12 & 24 & 187 \\
+Equal     & 361 &  1 & 70 & 290 \\
+Lower     &  22 & 22 &  0 &   0 \\
+\midrule
+All       & 606 & 35 & 94 & 477 \\
+\bottomrule
+\end{tabular}
+\caption{SWE-Chain first repairs. A positive lower bound forces at least one scored loss. A zero upper bound rules one out. Each row counts pairs, regardless of how many tests changed in a pair.}
+\label{tab:chain}
+\end{table}
+
+\subsection{A repair that gained 142 passes}
+
+In the \texttt{attrs} upgrade from 22.1.0 to 22.2.0, Claude Code with Sonnet 4.6 gained 143 passes on upgrade-related tests, rising from 10 to 153 out of 167. All 1,064 other tests passed at Build. Only 1,063 passed at Fix. Both phases scored all 1,231 reference IDs. Total passes rose from 1,074 to 1,216, yet the second group alone forces one loss. The first group could account for up to ten more.
+
+Among the 584 pairs with flat or rising totals, the counts force a loss in 13 pairs and rule it out in 94 (Table~\ref{tab:chain}). The remaining 477 admit both possibilities. Restricting the comparison to the 556 such pairs that scored all \(N\) IDs twice leaves 12 forced, 85 ruled out and 459 unresolved.
+
+The summaries cannot establish the exact scorer used for each historical run. The published harness can assign an error to a test after a collection failure, even if its assertion never ran. These bounds concern scored verdicts. We therefore keep them separate from the matched failed calls in SWE-CI.

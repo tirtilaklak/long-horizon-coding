@@ -1,0 +1,64 @@
+\section{Results}
+\subsection{Losses under the count rule}
+Among 345 runs with \(Z_r=1\), 75 contained at least one qualifying event, giving \(\widehat q=21.7\%\) (Table~\ref{tab:models}). The 345 runs cover 95 tasks in 66 repositories. We observe losses on 41 of those tasks across 31 repositories. For 22 of the 41 tasks, only one archive contributed an affected run. Eight tasks contributed two, seven contributed three and four contributed four. A task may qualify for the comparison in one archive and fall outside it in another.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Adjacent pairs}&\multicolumn{3}{c}{Runs}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Archive & Total & Same roster & Eligible & With loss & Fully recovered\\
+\midrule
+Claude Opus 4.6 &260&239&76&22&22\\
+Claude Opus 4.7 &240&217&79&12&12\\
+GLM-5.1 &182&178&60&16&15\\
+GPT-5.5 &234&217&68&13&13\\
+Qwen3.7-Max &220&190&62&12&11\\
+\midrule
+Total &1,136&1,041&345&75&73\\
+\bottomrule
+\end{tabular*}
+\caption{Coverage and recovery by archive. Each archive contains 100 runs. The pair columns cover only eligible runs. The last column counts affected runs in which all tests with an observed loss passed at the final step. Archives share tasks and differ in the number of attempts.}
+\label{tab:models}
+\end{table}
+
+The 75 affected runs contain 322 events across 145 distinct adjacent pairs. The capped count rose in 92 of those pairs and stayed flat in 53. A reviewer who inspected only ties would find a loss in 14 of the 75 runs. Four runs contained losses only at ties, ten at both ties and increases, and 61 only at increases. Thus checking ties would miss every qualifying event in most affected runs.
+
+\subsection{What the endpoints reveal}
+A loss can recur on the same test. Collapsing events by archive, task and test identifier leaves 246 distinct run--test pairs. Of these, 230 lost a pass once and 16 lost a pass more than once. Repeated losses on a small number of tests account for the difference between 246 pairs and 322 events.
+
+\input{history}
+
+Of the 246 affected run--test pairs, 242 had a normal pass at the end. In 193 cases the test passed at both endpoints (Figure~\ref{fig:history}B). Another 49 had no normal pass at baseline and passed at the end. An endpoint comparison would show a gain for these 49, although each test also failed after an intermediate pass. The remaining four ended with failed calls. Two passed initially and two failed initially. A comparison restricted to an initial pass and a final failure would retain only two of the 246 pairs, both in one run.
+
+At the run level, every affected test passed at the last step in 73 of the 75 histories. The other two involved the same task. Section~\ref{sec:bake} examines the repeated failures that distinguish these runs. Of 334 runs that also reached the cap under the public \texttt{ZRR} rule, 71 contained a loss. A successful final score therefore gives limited information about how the agent reached it.
+
+\subsection{Alternative definitions and observation opportunities}
+Clipping can hide a fall in raw counts once both counts exceed the cap. Requiring the raw count to be nondecreasing removes three histories, all with a loss. A stronger condition, requiring a strict increase on every attempt, still leaves 45 affected runs out of 280 (Table~\ref{tab:sensitivity}). The Amaranth tie illustrates the mechanism, but the result does not depend on ties.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Restriction within eligible runs & Runs & With loss & Share\\
+\midrule
+Primary comparison &345&75&21.7\%\\
+Raw count never falls &342&72&21.1\%\\
+Raw count strictly increases &280&45&16.1\%\\
+Stable roster and Python test tree across attempts and baseline &293&63&21.5\%\\
+Stable roster and tree throughout, including the target &281&62&22.1\%\\
+Strict raw increase and stability including the target &239&42&17.6\%\\
+At least two attempts &251&75&29.9\%\\
+Strict raw increase and at least two attempts &186&45&24.2\%\\
+\bottomrule
+\end{tabular*}
+\caption{Sensitivity of the run-level fraction. Each row starts with the same 345 runs. The tree comparison matches paths and file digests for regular Python files under \texttt{tests/}. The final two columns always use the primary event definition.}
+\label{tab:sensitivity}
+\end{table}
+
+Excluding the 14 runs without a single pair of identical rosters leaves 75 affected runs out of 331 (22.7\%). Requiring identical rosters on every pair leaves 63 out of 294 (21.4\%). The other 12 affected runs each contained both a roster change and a loss on a separate, comparable pair.
+
+Requiring all archived Python test files and the entire test roster to remain unchanged through the target leaves 62 affected runs among 281. Even under that restriction, implementation files, external fixtures and installed packages may differ. Requiring the affected test itself to have passed at baseline gives 68 affected runs among the original 345. Conversely, requiring only a matching identifier and normal pass and failure calls, without the roster, file or target restrictions, gives 80.
+
+The denominator also changes with the number of opportunities to observe a loss. None of the 94 one-attempt runs contains a qualifying loss. Sixteen of the 31 runs with at least seven attempts do (Figure~\ref{fig:history}A). A long history gives us more pairs to inspect, and a difficult task may itself prompt more attempts. We cannot separate these effects by comparing the rows. Leaving out each of the 68 repositories in turn gives a range of 20.8\% to 22.5\% for the primary fraction. This measures sensitivity to repository membership within the selected data. It does not quantify sampling uncertainty for unseen tasks.
