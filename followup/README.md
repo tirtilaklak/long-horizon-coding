@@ -38,6 +38,25 @@ The 95% bootstrap interval is **15.6% to 28.6%**. Runs on the same task share te
 
 Four groups of identical Python snapshots in the [Bake records](../examples/bake/stages.csv) recur across 19 observations. Within each group, the totals and seven tracked test outcomes agree. Other files and runtime conditions could differ. No frozen snapshot was rerun. Use the flag to investigate a change. A release hold would need evidence that the failure reproduces and matters to users.
 
+## Did the same test fail again?
+
+A release team could wait one more step before investigating a failure. Across the [145 affected transitions](transitions.csv), we found 322 losses. We checked the same ID at the next recorded step, requiring an unchanged test file and normal setup and teardown.
+
+| Observation after a loss | Bake | Other repositories | All |
+| --- | ---: | ---: | ---: |
+| Passed | 81 | 202 | 283 |
+| Failed again | 0 | 35 | 35 |
+| No later step | 4 | 0 | 4 |
+| Total losses | 85 | 237 | 322 |
+
+The 35 repeated failures came from 23 transitions in 21 runs across 13 repositories. In all 35 cases the test passed by the end of the run. Waiting for a second failure would have flagged those 23 transitions and left four last-step losses without an answer. Editing continued between observations. A second failure cannot establish that a frozen revision would fail twice, or that the change broke a requirement. A test can contribute several losses. [Counts and exclusions](persistence.json)
+
+## A release review experiment
+
+We froze [30 pairs](sample.csv) across 30 of the 31 affected repositories. Each pair follows one test on the same task and file. In the control it passed twice and every previous pass survived on a fixed roster. Datasette lacked a qualifying match. All 30 pairs agree on whether the capped total rose or stayed flat, and 24 share a model. Four pairs have flat totals. Giving each repository one pair limits the influence of Bake. It also leaves just one sampled transition with a repeated failure, in pycparser. This pilot cannot estimate the frequency of production defects or evaluate a policy of waiting for repeated failures.
+
+The [protocol](trial.md) separates the review decision from the evidence needed to justify a hold. **No frozen reruns or human reviews have been completed.** The compact reports identify Python files by digest. They do not contain runnable revisions or a verified environment.
+
 ## Reproduce
 
 Run `python3 followup/recheck.py` from the repository root for the offline ledger check. The [citation file](../CITATION.cff) gives the paper and software separate version numbers. Version 2.0 identifies the paper. Version 1.1.0 identifies the checker and tables.
@@ -58,4 +77,11 @@ done
 
 To include Bake, place the [complete Qwen archive](../inputs.json) in the same working directory as the two prefixes and run the last command with `--bake` and a fresh output folder. This follow-up used the existing Bake report hashes. [Source credits and terms](../NOTICE.md) · [Archive listing API](https://huggingface.co/api/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD)
 
-A prospective test would randomly assign reviewers to totals or per-test reports with equal time. A separate reviewer would check reported defects on frozen snapshots. Count confirmed defects found and unnecessary holds. Retire the warning if it adds holds without finding more reproducible defects.
+For the next-step analysis, first rebuild the private cache with [scan.py](../scan.py) using the [five pinned archives](../inputs.json) as described in the [main instructions](../README.md#rebuild-from-the-original-archives). Then run the following commands from the repository root. Only the second needs that cache.
+
+```sh
+python3.11 followup/test_persistence.py
+python3.11 followup/persistence.py data
+```
+
+The [analysis](persistence.py) compares all 500 count sequences with the supplement, validates the reports in 345 eligible runs, reconciles all 322 test and file digests with the original ledger and compares three regenerated files byte for byte. The offline tests check the published tables and exercise the rerun rules with synthetic records.

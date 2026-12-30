@@ -1,0 +1,32 @@
+{
+  "checked": 1136,
+  "retained_all": 891,
+  "all": {
+    "transitions": 145,
+    "losses": 322,
+    "next_pass": 283,
+    "next_fail": 35,
+    "next_unknown": 0,
+    "end": 4,
+    "transitions_with_repeat": 23,
+    "runs_with_repeat": 21,
+    "repositories_with_repeat": 13
+  },
+  "excluding_bake": {
+    "transitions": 102,
+    "losses": 237,
+    "next_pass": 202,
+    "next_fail": 35,
+    "next_unknown": 0,
+    "end": 0,
+    "transitions_with_repeat": 23,
+    "runs_with_repeat": 21,
+    "repositories_with_repeat": 13
+  },
+  "matched_repositories": 30,
+  "same_model": 24,
+  "same_direction": 30,
+  "unmatched": [
+    "simonw__datasette"
+  ]
+}
