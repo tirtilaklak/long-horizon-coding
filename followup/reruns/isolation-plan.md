@@ -1,0 +1,7 @@
+# Which part of the change matters?
+
+This is an exploratory diagnostic. We have seen both error types in the ongoing first run and read the source differences. We have not tested a partial change. Every original and constructed state stays separate from the primary run.
+
+The first task changed only the parser. A byte comparison with Python's SequenceMatcher, with the automatic junk heuristic disabled, shows three separate insertions. Run every combination of these three insertions, ordered as they appear in the file. The second task added one parser rule and removed the generated yacctab.py. Run every combination of those two file changes. The all-zero and all-one combinations must equal the original before and after snapshots. Verify all file digests against the intended combination before and after use. Each job receives a clean scratch directory, the same interpreter and limits and the original unchanged focal test. Use five fresh processes per combination, including the two endpoints, in hash order.
+
+Report all twelve combinations and every missing, invalid, passing and failing run. If altering one component alone changes the outcome in all settings of the others, identify that component for investigation. Require five consistent results per combination. This tests the specific failure on these files. It does not test whether deleting a change would preserve other behavior.

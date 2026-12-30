@@ -4,6 +4,8 @@
 
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/coding/)** Which test would you rerun? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
+**[What happened when we reran the same edits?](followup/reruns/)** Two tests passed before their respective edits, failed afterward and passed in the target revisions. Both came from one project. A separately selected control passed throughout. These reruns used a new environment.
+
 [Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Full text and tables](paper.md) · [LaTeX source](manuscript/) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
 
 On Hugging Face, [explore all 500 runs](https://huggingface.co/datasets/muse26/swe-ci-test-transitions) or [try the Amaranth and Bake exercises](https://huggingface.co/spaces/muse26/long-horizon-coding).

@@ -1,0 +1,378 @@
+{
+  "deepseek": {
+    "candidate_table_sha256": "e1662a6bd37f0e1fa24e0e53e233cb5923a31cb3e6ab1bb17bed49098d9060ae",
+    "repeated_states_sha256": "98dbd20e8c9a0e572fc922b2788401245e30e769220b20f31c0ceb46488d2f94",
+    "sampling": {
+      "all": {
+        "any": {
+          "control_failures": 2,
+          "control_failures_min_median_max": [
+            1,
+            1.0,
+            3
+          ],
+          "difference_hi": 0,
+          "difference_hi_min_median_max": [
+            -1,
+            0.0,
+            1
+          ],
+          "difference_lo": 0,
+          "difference_lo_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "draws_definitely_negative": 23,
+          "draws_definitely_positive": 462,
+          "flagged_failures": 2,
+          "flagged_failures_min_median_max": [
+            1,
+            2.0,
+            2
+          ],
+          "n": 8,
+          "outcomes": {
+            "FP": 2,
+            "PF": 2,
+            "PP": 4
+          },
+          "percentage_point_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "test": {
+          "control_failures": 1,
+          "control_failures_min_median_max": [
+            1,
+            1.0,
+            2
+          ],
+          "difference_hi": 1,
+          "difference_hi_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "difference_lo": 1,
+          "difference_lo_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "draws_definitely_negative": 257,
+          "draws_definitely_positive": 249,
+          "flagged_failures": 2,
+          "flagged_failures_min_median_max": [
+            0,
+            1.0,
+            2
+          ],
+          "n": 8,
+          "outcomes": {
+            "FP": 2,
+            "PF": 1,
+            "PP": 5
+          },
+          "percentage_point_range": [
+            12.5,
+            12.5
+          ]
+        }
+      },
+      "without_bake": {
+        "any": {
+          "control_failures": 2,
+          "control_failures_min_median_max": [
+            1,
+            1.0,
+            3
+          ],
+          "difference_hi": 0,
+          "difference_hi_min_median_max": [
+            -1,
+            0.0,
+            1
+          ],
+          "difference_lo": 0,
+          "difference_lo_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "draws_definitely_negative": 23,
+          "draws_definitely_positive": 462,
+          "flagged_failures": 2,
+          "flagged_failures_min_median_max": [
+            1,
+            2.0,
+            2
+          ],
+          "n": 8,
+          "outcomes": {
+            "FP": 2,
+            "PF": 2,
+            "PP": 4
+          },
+          "percentage_point_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "test": {
+          "control_failures": 1,
+          "control_failures_min_median_max": [
+            1,
+            1.0,
+            2
+          ],
+          "difference_hi": 1,
+          "difference_hi_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "difference_lo": 1,
+          "difference_lo_min_median_max": [
+            -2,
+            0.0,
+            1
+          ],
+          "draws_definitely_negative": 257,
+          "draws_definitely_positive": 249,
+          "flagged_failures": 2,
+          "flagged_failures_min_median_max": [
+            0,
+            1.0,
+            2
+          ],
+          "n": 8,
+          "outcomes": {
+            "FP": 2,
+            "PF": 1,
+            "PP": 5
+          },
+          "percentage_point_range": [
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    "summary": {
+      "affected": 16,
+      "clean": 490,
+      "eligible": 67,
+      "eligible_combinations": 161,
+      "falling": 61,
+      "histories": 200,
+      "iteration_reports": 589,
+      "loss_edits": 23,
+      "lost_tests": 47,
+      "matchable_edits": 12,
+      "matchable_tests": 16,
+      "missing": 72,
+      "missing_or_inconsistent_command": 0,
+      "no_match": 31,
+      "nonempty_environment": 0,
+      "other_after_outcomes": {
+        "F": 2
+      },
+      "other_entries_present": 52,
+      "repeated_after": 2,
+      "repeated_before": 22,
+      "repeated_both": 0,
+      "transitions": 522,
+      "witness_sha256": "a61c18384db2916edaeaf819ed5f078f3507af2841653449e118f6c5bc41a7df"
+    }
+  },
+  "original": {
+    "candidate_table_sha256": "37ca5e67a608a98ff73ead19a8e9b82bb1516d53288057418561c180a7ad842a",
+    "repeated_states_sha256": "1bf3360e44f84fdd4b9cf1f6ae63857fd1e244faa2ee2fc1da8624eec64d37b3",
+    "sampling": {
+      "all": {
+        "any": {
+          "control_failures": 1,
+          "control_failures_min_median_max": [
+            1,
+            2.0,
+            5
+          ],
+          "difference_hi": 4,
+          "difference_hi_min_median_max": [
+            -2,
+            4.0,
+            10
+          ],
+          "difference_lo": 4,
+          "difference_lo_min_median_max": [
+            -2,
+            3.0,
+            10
+          ],
+          "draws_definitely_negative": 15,
+          "draws_definitely_positive": 946,
+          "flagged_failures": 5,
+          "flagged_failures_min_median_max": [
+            0,
+            5.0,
+            11
+          ],
+          "n": 26,
+          "outcomes": {
+            "FP": 5,
+            "PF": 1,
+            "PP": 20
+          },
+          "percentage_point_range": [
+            15.38,
+            15.38
+          ]
+        },
+        "test": {
+          "control_failures": 1,
+          "control_failures_min_median_max": [
+            0,
+            1.0,
+            3
+          ],
+          "difference_hi": 2,
+          "difference_hi_min_median_max": [
+            -2,
+            3.0,
+            7
+          ],
+          "difference_lo": 2,
+          "difference_lo_min_median_max": [
+            -2,
+            3.0,
+            7
+          ],
+          "draws_definitely_negative": 19,
+          "draws_definitely_positive": 900,
+          "flagged_failures": 3,
+          "flagged_failures_min_median_max": [
+            0,
+            4.0,
+            8
+          ],
+          "n": 26,
+          "outcomes": {
+            "FP": 3,
+            "PF": 1,
+            "PP": 22
+          },
+          "percentage_point_range": [
+            7.69,
+            7.69
+          ]
+        }
+      },
+      "without_bake": {
+        "any": {
+          "control_failures": 0,
+          "control_failures_min_median_max": [
+            0,
+            1.0,
+            4
+          ],
+          "difference_hi": 5,
+          "difference_hi_min_median_max": [
+            -1,
+            5.0,
+            11
+          ],
+          "difference_lo": 5,
+          "difference_lo_min_median_max": [
+            -1,
+            4.0,
+            11
+          ],
+          "draws_definitely_negative": 2,
+          "draws_definitely_positive": 983,
+          "flagged_failures": 5,
+          "flagged_failures_min_median_max": [
+            0,
+            5.0,
+            11
+          ],
+          "n": 25,
+          "outcomes": {
+            "FP": 5,
+            "PP": 20
+          },
+          "percentage_point_range": [
+            20.0,
+            20.0
+          ]
+        },
+        "test": {
+          "control_failures": 0,
+          "control_failures_min_median_max": [
+            0,
+            0.0,
+            2
+          ],
+          "difference_hi": 3,
+          "difference_hi_min_median_max": [
+            -1,
+            3.0,
+            8
+          ],
+          "difference_lo": 3,
+          "difference_lo_min_median_max": [
+            -1,
+            3.0,
+            8
+          ],
+          "draws_definitely_negative": 4,
+          "draws_definitely_positive": 978,
+          "flagged_failures": 3,
+          "flagged_failures_min_median_max": [
+            0,
+            4.0,
+            8
+          ],
+          "n": 25,
+          "outcomes": {
+            "FP": 3,
+            "PP": 22
+          },
+          "percentage_point_range": [
+            12.0,
+            12.0
+          ]
+        }
+      }
+    },
+    "summary": {
+      "additional_nonpython_losses": 2,
+      "affected": 75,
+      "clean": 891,
+      "eligible": 345,
+      "eligible_combinations": 962,
+      "falling": 97,
+      "histories": 500,
+      "iteration_reports": 1481,
+      "loss_edits": 145,
+      "lost_tests": 322,
+      "matchable_edits": 103,
+      "matchable_tests": 207,
+      "missing": 58,
+      "missing_or_inconsistent_command": 0,
+      "no_later_step": 4,
+      "no_match": 111,
+      "nonempty_environment": 0,
+      "other_after_outcomes": {
+        "F": 162
+      },
+      "other_entries_present": 262,
+      "repeated_after": 162,
+      "repeated_before": 234,
+      "repeated_both": 60,
+      "transitions": 1136,
+      "witness_sha256": "ba125205dffb13c5f2def653638af70a424541c68d78641f0bc8bf03300108d3"
+    }
+  }
+}

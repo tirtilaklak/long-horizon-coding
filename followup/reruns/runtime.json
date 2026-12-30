@@ -1,0 +1,49 @@
+{
+  "diagnostic": {
+    "compiled": "2dd2938f6d598f2e2294b076a9ca59933c81f27ba17607819f7a8f08f8e2b535",
+    "engine": "15e9eb1cb99c0bda1cf8dae1460600ce768851fb2edb2177ef2d9bff7816311d",
+    "guest_script": "9583af75989597613a91c5eb43162783da484284203c247293198c58580f9f5d",
+    "isolation_script": "7e4afee780d682fd942eca834a82feae06521361e62b8f747f2874141194cf70",
+    "library_archive": "5c16423350e8ea3fc91d197ba17a3bff79e3ff17e4378c8e47f8f69be277ae09",
+    "options": [
+      "run",
+      "-C",
+      "cache=n",
+      "-W",
+      "timeout=15s,fuel=30000000000,max-memory-size=201326592",
+      "-S",
+      "inherit-network=n,tcp=n,udp=n,allow-ip-name-lookup=n,inherit-stdin=n,inherit-env=n",
+      "--env",
+      "PYTHONHOME=/usr/local",
+      "--env",
+      "PYTHONHASHSEED=7"
+    ],
+    "probe": "passed",
+    "profile": "(version 1) (allow default) (deny network*) (deny file-write*) (deny process-fork) (allow file-write* (subpath {scratch}))",
+    "runner": "675404736345cdd5ead63957f24ea4fdd1da6ec84b2a87a7beb31147de0b9622",
+    "wasm": "2b7e7e868a882c0ab926ff1c08ac0928c1185764267a56076588e6bdbac7c091"
+  },
+  "rerun": {
+    "compiled": "2dd2938f6d598f2e2294b076a9ca59933c81f27ba17607819f7a8f08f8e2b535",
+    "engine": "15e9eb1cb99c0bda1cf8dae1460600ce768851fb2edb2177ef2d9bff7816311d",
+    "guest_script": "9583af75989597613a91c5eb43162783da484284203c247293198c58580f9f5d",
+    "library_archive": "5c16423350e8ea3fc91d197ba17a3bff79e3ff17e4378c8e47f8f69be277ae09",
+    "options": [
+      "run",
+      "-C",
+      "cache=n",
+      "-W",
+      "timeout=15s,fuel=30000000000,max-memory-size=201326592",
+      "-S",
+      "inherit-network=n,tcp=n,udp=n,allow-ip-name-lookup=n,inherit-stdin=n,inherit-env=n",
+      "--env",
+      "PYTHONHOME=/usr/local",
+      "--env",
+      "PYTHONHASHSEED=7"
+    ],
+    "probe": "passed",
+    "profile": "(version 1) (allow default) (deny network*) (deny file-write*) (deny process-fork) (allow file-write* (subpath {scratch}))",
+    "runner": "675404736345cdd5ead63957f24ea4fdd1da6ec84b2a87a7beb31147de0b9622",
+    "wasm": "2b7e7e868a882c0ab926ff1c08ac0928c1185764267a56076588e6bdbac7c091"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "test_ambiguous_parameters/00": {
+    "pass": 5
+  },
+  "test_ambiguous_parameters/01": {
+    "pass": 5
+  },
+  "test_ambiguous_parameters/10": {
+    "AssertionError": 5
+  },
+  "test_ambiguous_parameters/11": {
+    "AssertionError": 5
+  },
+  "test_ambiguous_parameters/flagged/after": {
+    "AssertionError": 5
+  },
+  "test_ambiguous_parameters/flagged/before": {
+    "pass": 5
+  },
+  "test_ambiguous_parameters/flagged/reference": {
+    "pass": 5
+  },
+  "test_nested_function_decls/000": {
+    "pass": 5
+  },
+  "test_nested_function_decls/001": {
+    "ParseError": 5
+  },
+  "test_nested_function_decls/010": {
+    "pass": 5
+  },
+  "test_nested_function_decls/011": {
+    "ParseError": 5
+  },
+  "test_nested_function_decls/100": {
+    "pass": 5
+  },
+  "test_nested_function_decls/101": {
+    "ParseError": 5
+  },
+  "test_nested_function_decls/110": {
+    "pass": 5
+  },
+  "test_nested_function_decls/111": {
+    "ParseError": 5
+  },
+  "test_nested_function_decls/control/after": {
+    "pass": 5
+  },
+  "test_nested_function_decls/control/before": {
+    "pass": 5
+  },
+  "test_nested_function_decls/control/reference": {
+    "pass": 5
+  },
+  "test_nested_function_decls/flagged/after": {
+    "ParseError": 5
+  },
+  "test_nested_function_decls/flagged/before": {
+    "pass": 5
+  },
+  "test_nested_function_decls/flagged/reference": {
+    "pass": 5
+  }
+}
