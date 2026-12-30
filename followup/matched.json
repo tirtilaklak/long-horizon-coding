@@ -1,0 +1,242 @@
+{
+  "archives": {
+    "original": {
+      "affected": 75,
+      "eligible": 345,
+      "losses": 322,
+      "runs": 500
+    },
+    "sixth": {
+      "affected": 15,
+      "eligible": 57,
+      "losses": 60,
+      "runs": 100
+    }
+  },
+  "original": {
+    "all": {
+      "both": 0,
+      "control_fail": 34,
+      "control_only": 34,
+      "control_steps_with_failure": 2,
+      "largest_control_reuse": 20,
+      "loss_fail": 28,
+      "loss_only": 28,
+      "loss_steps_with_failure": 19,
+      "n": 207,
+      "pooled_difference": -0.028986,
+      "posthoc_equal_control_difference": 0.12,
+      "repositories": 26,
+      "repository_difference": 0.090293,
+      "repository_interval": [
+        -0.020604,
+        0.191712
+      ],
+      "unique_control_tests": 150
+    },
+    "excluding_bake": {
+      "both": 0,
+      "control_fail": 1,
+      "control_only": 1,
+      "control_steps_with_failure": 1,
+      "largest_control_reuse": 4,
+      "loss_fail": 28,
+      "loss_only": 28,
+      "loss_steps_with_failure": 19,
+      "n": 167,
+      "pooled_difference": 0.161677,
+      "posthoc_equal_control_difference": 0.136054,
+      "repositories": 25,
+      "repository_difference": 0.126905,
+      "repository_interval": [
+        0.046,
+        0.212
+      ],
+      "unique_control_tests": 147
+    },
+    "flow": {
+      "end": 4,
+      "no_eligible_control": 81,
+      "overlap": 30,
+      "paired": 207
+    },
+    "same_model_direction": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 2,
+      "loss_fail": 7,
+      "loss_only": 7,
+      "loss_steps_with_failure": 6,
+      "n": 29,
+      "pooled_difference": 0.241379,
+      "posthoc_equal_control_difference": 0.232143,
+      "repositories": 10,
+      "repository_difference": 0.278333,
+      "repository_interval": [
+        0.065,
+        0.533333
+      ],
+      "unique_control_tests": 28
+    }
+  },
+  "sixth": {
+    "all": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 10,
+      "loss_only": 10,
+      "loss_steps_with_failure": 3,
+      "n": 26,
+      "pooled_difference": 0.384615,
+      "posthoc_equal_control_difference": 0.384615,
+      "repositories": 4,
+      "repository_difference": 0.222222,
+      "repository_interval": [
+        0.0,
+        0.444444
+      ],
+      "unique_control_tests": 26
+    },
+    "calibration": {
+      "brier": 0.16292,
+      "observed": [
+        0.384615,
+        0.0
+      ],
+      "pooled_brier": 0.157136,
+      "predicted": [
+        0.135266,
+        0.164251
+      ]
+    },
+    "excluding_bake": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 10,
+      "loss_only": 10,
+      "loss_steps_with_failure": 3,
+      "n": 26,
+      "pooled_difference": 0.384615,
+      "posthoc_equal_control_difference": 0.384615,
+      "repositories": 4,
+      "repository_difference": 0.222222,
+      "repository_interval": [
+        0.0,
+        0.444444
+      ],
+      "unique_control_tests": 26
+    },
+    "flow": {
+      "no_eligible_control": 28,
+      "overlap": 6,
+      "paired": 26
+    },
+    "same_model_direction": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 9,
+      "loss_only": 9,
+      "loss_steps_with_failure": 2,
+      "n": 23,
+      "pooled_difference": 0.391304,
+      "posthoc_equal_control_difference": 0.391304,
+      "repositories": 3,
+      "repository_difference": 0.270588,
+      "repository_interval": [
+        0.0,
+        0.411765
+      ],
+      "unique_control_tests": 23
+    }
+  },
+  "sixth_without_prefix": {
+    "all": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 10,
+      "loss_only": 10,
+      "loss_steps_with_failure": 3,
+      "n": 26,
+      "pooled_difference": 0.384615,
+      "posthoc_equal_control_difference": 0.384615,
+      "repositories": 4,
+      "repository_difference": 0.222222,
+      "repository_interval": [
+        0.0,
+        0.444444
+      ],
+      "unique_control_tests": 26
+    },
+    "calibration": {
+      "brier": 0.16292,
+      "observed": [
+        0.384615,
+        0.0
+      ],
+      "pooled_brier": 0.157136,
+      "predicted": [
+        0.135266,
+        0.164251
+      ]
+    },
+    "excluding_bake": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 10,
+      "loss_only": 10,
+      "loss_steps_with_failure": 3,
+      "n": 26,
+      "pooled_difference": 0.384615,
+      "posthoc_equal_control_difference": 0.384615,
+      "repositories": 4,
+      "repository_difference": 0.222222,
+      "repository_interval": [
+        0.0,
+        0.444444
+      ],
+      "unique_control_tests": 26
+    },
+    "flow": {
+      "no_eligible_control": 27,
+      "overlap": 6,
+      "paired": 26
+    },
+    "same_model_direction": {
+      "both": 0,
+      "control_fail": 0,
+      "control_only": 0,
+      "control_steps_with_failure": 0,
+      "largest_control_reuse": 1,
+      "loss_fail": 9,
+      "loss_only": 9,
+      "loss_steps_with_failure": 2,
+      "n": 23,
+      "pooled_difference": 0.391304,
+      "posthoc_equal_control_difference": 0.391304,
+      "repositories": 3,
+      "repository_difference": 0.270588,
+      "repository_interval": [
+        0.0,
+        0.411765
+      ],
+      "unique_control_tests": 23
+    }
+  }
+}

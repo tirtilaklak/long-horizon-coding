@@ -16,7 +16,7 @@ Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests 
 
 ## What changed in two reports with 595 passes
 
-[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed)
+[Matched comparisons and the complete sixth archive](followup/README.md#what-a-previous-failure-predicts) · [Follow-up checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed)
 
 The paper is edition 2.0. The dataset and its verifier have their own release number, 1.1.0. Cite the paper for the finding and give the repository commit for any later checks.
 

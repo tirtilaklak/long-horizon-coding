@@ -51,6 +51,22 @@ A release team could wait one more step before investigating a failure. Across t
 
 The 35 repeated failures came from 23 transitions in 21 runs across 13 repositories. In all 35 cases the test passed by the end of the run. Waiting for a second failure would have flagged those 23 transitions and left four last-step losses without an answer. Editing continued between observations. A second failure cannot establish that a frozen revision would fail twice, or that the change broke a requirement. A test can contribute several losses. [Counts and exclusions](persistence.json)
 
+## What a previous failure predicts
+
+A reviewer who sees a test fail needs a comparison. How often does the same test fail at the next edit when it has just passed twice? We matched on task and test ID, requiring identical test file bytes. The clean transition also had to retain every previous pass. We chose controls before comparing the next call. The [analysis plan](matching-plan.md) allows reuse and excludes overlapping three-step windows within a run.
+
+| Matched sample | Pairs | Repositories | Failed after a loss | Failed after two passes |
+| --- | ---: | ---: | ---: | ---: |
+| Original five archives | 207 | 26 | 28 | 34 |
+| Original five without Bake | 167 | 25 | 28 | 1 |
+| Sonnet 4.6 alone | 26 | 4 | 10 | 0 |
+
+**One Bake step accounts for 33 of 34 control failures.** Two tests passed twice and then failed. We used one of those comparisons 20 times and the other 13 times. Counting every pair gives a difference of −2.9 percentage points. Giving each repository equal weight gives +9.0 points, with a 95% repository bootstrap interval of −2.1 to +19.2. A further check after seeing the results gave each distinct control test and step equal weight. That difference was +12.0 points. [Pair ledger and exclusions](matched.csv) · [Calculations](matched.json)
+
+We checked the [complete sixth archive](sixth.csv) separately. Of 100 Sonnet histories, 57 qualified and 15 contained a loss. Excluding the 11 histories already examined left 14 of 48 eligible histories with a loss. All 26 matched pairs came from the newly examined histories. Ten tests failed again, seven at one Griffe step and three at two Checkthechain steps. Only 26 of 60 losses had a usable comparison.
+
+The original rates predicted a 13.5% failure rate after a loss and 16.4% after a clean transition. Sonnet recorded 38.5% and 0%. The two predictions scored worse than one pooled rate on these 52 calls (Brier score 0.163 versus 0.157, lower is better). Only four repositories contributed pairs, and the benchmark tasks recur across archives. These rates are too sensitive to the sample to set a release threshold.
+
 ## A release review experiment
 
 We froze [30 pairs](sample.csv) across 30 of the 31 affected repositories. Each pair follows one test on the same task and file. In the control it passed twice and every previous pass survived on a fixed roster. Datasette lacked a qualifying match. All 30 pairs agree on whether the capped total rose or stayed flat, and 24 share a model. Four pairs have flat totals. Giving each repository one pair limits the influence of Bake. It also leaves just one sampled transition with a repeated failure, in pycparser. This pilot cannot estimate the frequency of production defects or evaluate a policy of waiting for repeated failures.
@@ -85,3 +101,20 @@ python3.11 followup/persistence.py data
 ```
 
 The [analysis](persistence.py) compares all 500 count sequences with the supplement, validates the reports in 345 eligible runs, reconciles all 322 test and file digests with the original ledger and compares three regenerated files byte for byte. The offline tests check the published tables and exercise the rerun rules with synthetic records.
+
+### Check the full sixth archive and the proposed reruns
+
+We verified the [six archive hashes](archives.csv) and located all 180 before, after and reference entries in the sample. Shared references reduce these to [156 archive locations](states.csv). Every Python tree, focal file and recorded call agreed with the sample. The regular-file digests cover file paths and bytes. They omit permissions and 121 other entries across 26 locations. The command digests cover the argument list beginning at `pytest`. The reports supplied no environment details in their environment field.
+
+The separate [SWE-CI dataset](https://huggingface.co/datasets/skylenage-ai/SWE-CI/tree/766e41b3a2606f220d30b9ae27f3bb68b262c611/data) lists [base images for all 30 tasks](base-images.csv). We checked the file listing only. The [runner](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/run.py#L67-L75) builds a separate image with [additional installs](https://github.com/SKYLENAGE-AI/SWE-CI/blob/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/agents/Dockerfile.iflow). We could not verify the final images or an isolated execution environment. All 900 planned reruns remain pending.
+
+Run the first command offline. For the rest, keep the five original archives and their compact reports in `data`. Use the dependencies in [requirements.txt](../requirements.txt), plus a libarchive build with Zstandard support. The full Sonnet archive occupies another 1.22 GB. The scripts read archive members as data.
+
+```sh
+python3.11 followup/test_matched.py
+base=https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/resolve/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD
+curl -fsSL "$base/claude-sonnet-4.6.tar.zst" -o data/claude-sonnet-4.6.tar.zst
+curl -fsSL 'https://huggingface.co/api/datasets/skylenage-ai/SWE-CI/tree/766e41b3a2606f220d30b9ae27f3bb68b262c611/data?recursive=true&limit=1000' -o data/images.json
+python3.11 followup/states.py data --images data/images.json
+python3.11 followup/matched.py data
+```
