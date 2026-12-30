@@ -16,6 +16,8 @@ Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests 
 | Reset shape | Pass | Fail | Pass |
 | Total passes | 595 | 595 | 596 |
 
+**[New analysis · If you can look at one edit, which one should it be?](followup/decision/README.md)** · [Reproduce offline](followup/decision/check.py)
+
 ## What changed in two reports with 595 passes
 
 [Matched comparisons and the complete sixth archive](followup/README.md#what-a-previous-failure-predicts) · [Follow-up checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed)

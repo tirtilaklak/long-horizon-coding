@@ -1,0 +1,296 @@
+{
+  "first_five": {
+    "histories": 500,
+    "inspections": 345,
+    "affected": 75,
+    "unaffected": 270,
+    "affected_steps": 145,
+    "events": 322,
+    "found": {
+      "first": "52",
+      "last": "2",
+      "smallest": "18",
+      "largest": "47",
+      "uniform": "2233151/80080",
+      "uniform_min": "495/34"
+    }
+  },
+  "holdout": {
+    "histories": 200,
+    "inspections": 38,
+    "affected": 10,
+    "unaffected": 28,
+    "affected_steps": 22,
+    "events": 129,
+    "found": {
+      "first": "3",
+      "last": "0",
+      "smallest": "2",
+      "largest": "4",
+      "uniform": "101/35",
+      "uniform_min": "25/28"
+    }
+  },
+  "all": {
+    "claude-opus-4.6": {
+      "histories": 100,
+      "inspections": 76,
+      "affected": 22,
+      "unaffected": 54,
+      "affected_steps": 37,
+      "events": 75,
+      "found": {
+        "first": "15",
+        "last": "0",
+        "smallest": "7",
+        "largest": "16",
+        "uniform": "5053/624",
+        "uniform_min": "13/2"
+      }
+    },
+    "claude-opus-4.7": {
+      "histories": 100,
+      "inspections": 79,
+      "affected": 12,
+      "unaffected": 67,
+      "affected_steps": 23,
+      "events": 63,
+      "found": {
+        "first": "9",
+        "last": "0",
+        "smallest": "4",
+        "largest": "7",
+        "uniform": "1489/330",
+        "uniform_min": "5/2"
+      }
+    },
+    "glm-5.1": {
+      "histories": 100,
+      "inspections": 60,
+      "affected": 16,
+      "unaffected": 44,
+      "affected_steps": 37,
+      "events": 73,
+      "found": {
+        "first": "10",
+        "last": "1",
+        "smallest": "4",
+        "largest": "8",
+        "uniform": "77/12",
+        "uniform_min": "4"
+      }
+    },
+    "gpt-5.4": {
+      "histories": 100,
+      "inspections": 23,
+      "affected": 6,
+      "unaffected": 17,
+      "affected_steps": 9,
+      "events": 15,
+      "found": {
+        "first": "2",
+        "last": "0",
+        "smallest": "0",
+        "largest": "3",
+        "uniform": "19/10",
+        "uniform_min": "1/3"
+      }
+    },
+    "gpt-5.5": {
+      "histories": 100,
+      "inspections": 68,
+      "affected": 13,
+      "unaffected": 55,
+      "affected_steps": 17,
+      "events": 47,
+      "found": {
+        "first": "9",
+        "last": "0",
+        "smallest": "1",
+        "largest": "9",
+        "uniform": "422/105",
+        "uniform_min": "1/2"
+      }
+    },
+    "minimax-m2.1": {
+      "histories": 100,
+      "inspections": 15,
+      "affected": 4,
+      "unaffected": 11,
+      "affected_steps": 13,
+      "events": 114,
+      "found": {
+        "first": "1",
+        "last": "0",
+        "smallest": "2",
+        "largest": "1",
+        "uniform": "69/70",
+        "uniform_min": "47/84"
+      }
+    },
+    "qwen3.7-max": {
+      "histories": 100,
+      "inspections": 62,
+      "affected": 12,
+      "unaffected": 50,
+      "affected_steps": 31,
+      "events": 64,
+      "found": {
+        "first": "9",
+        "last": "1",
+        "smallest": "2",
+        "largest": "7",
+        "uniform": "213/44",
+        "uniform_min": "18/17"
+      }
+    }
+  },
+  "eligible_both": {
+    "gpt-5.4": {
+      "histories": 8,
+      "inspections": 8,
+      "affected": 0,
+      "unaffected": 8,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "minimax-m2.1": {
+      "histories": 8,
+      "inspections": 8,
+      "affected": 1,
+      "unaffected": 7,
+      "affected_steps": 2,
+      "events": 2,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "1",
+        "largest": "0",
+        "uniform": "1/7",
+        "uniform_min": "1/7"
+      }
+    }
+  },
+  "eligible_all_seven": {
+    "claude-opus-4.6": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "claude-opus-4.7": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "glm-5.1": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "gpt-5.4": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "gpt-5.5": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    },
+    "minimax-m2.1": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 1,
+      "unaffected": 4,
+      "affected_steps": 2,
+      "events": 2,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "1",
+        "largest": "0",
+        "uniform": "1/7",
+        "uniform_min": "1/7"
+      }
+    },
+    "qwen3.7-max": {
+      "histories": 5,
+      "inspections": 5,
+      "affected": 0,
+      "unaffected": 5,
+      "affected_steps": 0,
+      "events": 0,
+      "found": {
+        "first": "0",
+        "last": "0",
+        "smallest": "0",
+        "largest": "0",
+        "uniform": "0",
+        "uniform_min": "0"
+      }
+    }
+  }
+}
