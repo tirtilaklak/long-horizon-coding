@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 2.0 · [DOI 10.5281/zenodo.25675714](https://doi.org/10.5281/zenodo.25675714)
 
+**[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/coding/)** Which test would you rerun? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
+
 [Public abstract](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [Read the paper](paper.pdf) · [Full text and tables](paper.md) · [LaTeX source](manuscript/) · [Public dataset](https://sciencetostartup.com/research/when-the-pass-count-holds/data/) · [Run ledger](results/runs.csv) · [Interactive exercise](https://sciencetostartup.com/research/when-the-pass-count-holds/demo/) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed) · [Study protocol](docs/protocol.md)
 
 On Hugging Face, [explore all 500 runs](https://huggingface.co/datasets/muse26/swe-ci-test-transitions) or [try the Amaranth and Bake exercises](https://huggingface.co/spaces/muse26/long-horizon-coding).
@@ -122,3 +124,9 @@ The [SWE-Chain supplement](chain/) explains what can still be inferred when only
 Please [report a replication or discrepancy](https://github.com/tirtilaklak/long-horizon-coding/issues/new?template=replication.yml). A matching run is useful too. Include its digest, the scoring revision, the number of runs with and without paired reports, and any disagreement with a repeated evaluation. Do not paste model transcripts or private logs. A useful next test repeats adjacent states in randomized order under the same dependencies.
 
 Use [CITATION.cff](CITATION.cff) for the author and version. Pin a commit when citing a result. [Source and reuse notes](NOTICE.md) distinguish the original benchmarks and their terms. Musa Emin Ozdem set the research direction, analyzed the evidence with Claude Code and OpenAI Codex, and takes responsibility for the findings. Codex agents designed and ran the analyses and drafted the manuscript. Claude reviewed earlier proposals.
+
+## Source check · 30 December 2026
+
+In the first 128 MiB of a seventh SWE-CI archive, Amaranth went from 568 to 582 passes out of 744. The test_construct_signal test failed after passing. It passed again at 594. All 33 Python test files under tests/ were unchanged across those steps. The reports alone cannot establish a reproducible defect.
+
+[Original source](https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv1_iflow_TDD) · [Check the calculation](https://sciencetostartup.com/research/tools/evidence/#long-horizon-coding) · [Study plan](https://sciencetostartup.com/research/tools/participate/protocol/)
