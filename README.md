@@ -14,6 +14,18 @@ Two consecutive Amaranth reports show **595 passes out of 744**. Only two tests 
 | Reset shape | Pass | Fail | Pass |
 | Total passes | 595 | 595 | 596 |
 
+## What changed in two reports with 595 passes
+
+[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/which-test-failed)
+
+The paper is edition 2.0. The dataset and its verifier have their own release number, 1.1.0. Cite the paper for the finding and give the repository commit for any later checks.
+
+OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
+
+[Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)
+
+[SWE-CI](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [SREGym](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [RSIBench](https://sciencetostartup.com/research/recursive-self-improvement/) · [Ramsey checkpoints](https://sciencetostartup.com/research/scientific-discovery/) · [WebArena-Pro](https://sciencetostartup.com/research/computer-use/) · [DuplexWorld-Omni](https://sciencetostartup.com/research/multimodal-agents/) · [DivEMT and QE4PE](https://sciencetostartup.com/research/economically-valuable-knowledge-work/) · [MMLU-Pro debate](https://sciencetostartup.com/research/multi-agent-calibration/)
+
 ## Twenty attempts at 82 out of 84
 
 In [one run on Bake](examples/bake/), the same 80 tests passed on every attempt after baseline. The other four switched sides between attempts. The Python files at attempt 19 match those at attempt 9 byte for byte. On the same task, another agent made a similar swap at 82 and passed all 84 tests one attempt later.

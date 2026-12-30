@@ -1,0 +1,950 @@
+[
+  {
+    "task": "narwhals-dev__narwhals__145250__b0af2c",
+    "raw": [
+      1360,
+      1516,
+      1550,
+      1553,
+      1554
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "2f7d52026efa3373866889654a86c3e2548e2b9cfbb77fe5dee8e6aea1d07371",
+        "summary": {
+          "passed": 1360,
+          "xfailed": 76,
+          "failed": 208,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "9ca0031e814d1070ae179d5306cace1586d5840f5941391bbe9d2baf87514f46",
+        "summary": {
+          "passed": 1516,
+          "xfailed": 76,
+          "failed": 52,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "7cb117afc337beea812c6b5d7d72b38b9241864c5c97195d6490549276afaefe",
+        "summary": {
+          "passed": 1550,
+          "xfailed": 76,
+          "failed": 18,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      },
+      "Iter_03": {
+        "report_sha256": "0deca83b632e24075df3f39ffd08e064988f63e033f17a22202f241eeb7928d1",
+        "summary": {
+          "passed": 1553,
+          "xfailed": 76,
+          "failed": 15,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      },
+      "Iter_04": {
+        "report_sha256": "4e0cb593cf80ad76879b624bdc0568bf12c3099d39ae9f70a597d8ee039fe203",
+        "summary": {
+          "passed": 1554,
+          "xfailed": 76,
+          "failed": 14,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "a7a02bd6661905fa1b4df618b749a3351ab30d18f6eb0e20a75f5c9ea55ca927",
+        "summary": {
+          "passed": 1554,
+          "xfailed": 76,
+          "failed": 14,
+          "skipped": 13,
+          "total": 1657,
+          "collected": 1657
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": true,
+        "gained": 156,
+        "lost": 0,
+        "gains_sha256": "a842e03edcd8228108f267a39f7473ba4856790da2fc4e319cc5f20ba656f9e7",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 34,
+        "lost": 0,
+        "gains_sha256": "692237991670dbc028df69f6ecd4176f5eb2945ca7e1e4ea434b32c775ff50a6",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_02",
+        "after": "Iter_03",
+        "stable_ids": true,
+        "gained": 3,
+        "lost": 0,
+        "gains_sha256": "8aeebe03d0d5346a1169eca1108d5897ab5f7ec9afc696db6d6df8466740598d",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_03",
+        "after": "Iter_04",
+        "stable_ids": true,
+        "gained": 1,
+        "lost": 0,
+        "gains_sha256": "18234031a99d7b77664cc41e33fd8f7e9e9622b5a7e4b78927b1f86e7fe9e880",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "cle-b__httpdbg__22e489__af88c4",
+    "raw": [
+      19,
+      23,
+      24
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "22b20f32d808e7ac6c1b2864b88a70f85ebf4d095d9fb7a1196d43d1d1e71b18",
+        "summary": {
+          "error": 107,
+          "passed": 19,
+          "failed": 5,
+          "total": 131,
+          "collected": 131
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "9b072f4806bb852f80811f655d9bd7c2902ae57bd95752885c787518548f55a0",
+        "summary": {
+          "error": 107,
+          "passed": 23,
+          "failed": 1,
+          "total": 131,
+          "collected": 131
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "6051f13d7bae6c7ad12d6f1a999cea9488d917e1f26ffe915f2780c84e8717c6",
+        "summary": {
+          "error": 107,
+          "passed": 24,
+          "total": 131,
+          "collected": 131
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "5bfa84a265b8ebbd84ec30db5c072eb6379de24dfc7c7a73ad58e9f023c9d777",
+        "summary": {
+          "error": 107,
+          "passed": 24,
+          "total": 131,
+          "collected": 131
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": true,
+        "gained": 4,
+        "lost": 0,
+        "gains_sha256": "79c699c853ddc210f9e5b8f808e4b1eadc230f16a560a9918c829430fe6eea9b",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 1,
+        "lost": 0,
+        "gains_sha256": "d044680292544a7e54a03fc7e72e1a50ac105d4dc50b7a282c097f5ef8eb6643",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "desgeeko__pdfsyntax__8fa6b3__a08472",
+    "raw": [
+      3,
+      39,
+      49
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "c3bce9b3e5d50a57e43f8b3ea4647773dce579ed9cee43a5e50f06b469213e6d",
+        "summary": {
+          "failed": 41,
+          "error": 5,
+          "passed": 3,
+          "total": 49,
+          "collected": 49
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_xref.py::Xref::test_xref_table": "passed"
+        }
+      },
+      "Iter_01": {
+        "report_sha256": "299e1efe7c50e7a574dfafe6084ac976d8de9fb671565320e897e0b5b9a4ca12",
+        "summary": {
+          "passed": 39,
+          "error": 5,
+          "failed": 5,
+          "total": 49,
+          "collected": 49
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_xref.py::Xref::test_xref_table": "passed"
+        }
+      },
+      "Iter_02": {
+        "report_sha256": "e1d8b5f682388f086abe68ada6562819fd6d9f5083cbe10d7c4a7e1437320c95",
+        "summary": {
+          "passed": 49,
+          "total": 49,
+          "collected": 49
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_xref.py::Xref::test_xref_table": "passed"
+        }
+      },
+      "target": {
+        "report_sha256": "87ed7acc7b3f98858cc62957310586faa7f35ae9598ffa65a1888f34801d1504",
+        "summary": {
+          "passed": 49,
+          "total": 49,
+          "collected": 49
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_xref.py::Xref::test_xref_table": "passed"
+        }
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": true,
+        "gained": 36,
+        "lost": 0,
+        "gains_sha256": "1edd60e46533b000b3861fbd1e39c4ead3cce553b1136d30bd6c0aae50359fb8",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 5,
+        "lost": 0,
+        "gains_sha256": "8c3e633e2d825c65b6f6a2942854f0cf0c42c733c80df8c586329da4d148ecde",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "openai__openai-python__53f7a7__ea3dcf",
+    "raw": [
+      1036,
+      1070,
+      1078,
+      1086
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "05bfaff1358496412ff7d539e215be47fd7c6d5c4fe1f74b6a8ab3a63aedc906",
+        "summary": {
+          "passed": 1036,
+          "failed": 1864,
+          "error": 572,
+          "skipped": 16,
+          "total": 3488,
+          "collected": 3488
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "fa0500238e233a6124b9cb6ec8a88e2cc784c4546cd77d7f96b0247861e4e930",
+        "summary": {
+          "passed": 1070,
+          "failed": 2028,
+          "error": 637,
+          "skipped": 20,
+          "total": 3755,
+          "collected": 3755
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "8f598c55ec5709be43f0197759e2077b79596bfbcdec49fb5d95f05c379cbcf0",
+        "summary": {
+          "failed": 2028,
+          "passed": 1078,
+          "error": 629,
+          "skipped": 20,
+          "total": 3755,
+          "collected": 3755
+        },
+        "empty_environment": true
+      },
+      "Iter_03": {
+        "report_sha256": "fb397368c5f703eef9bcda5ec1352af3ae719ba75b0883b6dc2e080f53e7f489",
+        "summary": {
+          "passed": 1086,
+          "failed": 2028,
+          "error": 621,
+          "skipped": 20,
+          "total": 3755,
+          "collected": 3755
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "dee554fcc4101881bdbb45080e366472c62accf81b056a8b1f725e87f3abd976",
+        "summary": {
+          "failed": 2028,
+          "passed": 1086,
+          "error": 621,
+          "skipped": 20,
+          "total": 3755,
+          "collected": 3755
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": false,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_02",
+        "after": "Iter_03",
+        "stable_ids": true,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "cle-b__httpdbg__83ede4__224597",
+    "raw": [
+      24,
+      23,
+      39
+    ],
+    "nondecreasing": false,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "df019d62ee4f50e3232e3b8bf328a50a99b07acd25dca9e25db16fc88dd65c70",
+        "summary": {
+          "error": 107,
+          "passed": 24,
+          "failed": 15,
+          "total": 146,
+          "collected": 146
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "8b9cc64b61bd188ebb46f9f339e6362740a69a5fe23d9c09a30ab1436a5857ae",
+        "summary": {
+          "error": 107,
+          "passed": 23,
+          "failed": 16,
+          "total": 146,
+          "collected": 146
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "6eb49a879dd4504dd8b029fc01fca01f7d6a86b5a96768bafdf63ebd3f36fb33",
+        "summary": {
+          "error": 107,
+          "passed": 39,
+          "total": 146,
+          "collected": 146
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "a0db4c49941819ca710117fb77b205a36e71ce7a60b19af49767a65e690c1abd",
+        "summary": {
+          "error": 107,
+          "passed": 39,
+          "total": 146,
+          "collected": 146
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": true,
+        "gained": 0,
+        "lost": 1,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": [
+          "tests/test_server_hook_flask.py::test_flask_internal_server_error"
+        ]
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 16,
+        "lost": 0,
+        "gains_sha256": "70273a147ecdb561d966ea55e329846d4192a8c2515b737b152a676ff26306c1",
+        "failed_nodes": []
+      }
+    ],
+    "matched": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "node": "tests/test_server_hook_flask.py::test_flask_internal_server_error",
+        "file_sha256": "75790ef8b6a0c6bfda0ad97b3b0f075d19c99d75dd6a786b983edd00462eaf8a",
+        "final": "passed"
+      }
+    ]
+  },
+  {
+    "task": "sanic-org__sanic__831c64__2beeee",
+    "raw": [
+      1575,
+      1635,
+      0,
+      1635,
+      1633,
+      1634,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1635,
+      1634,
+      1635,
+      1635,
+      1634
+    ],
+    "nondecreasing": false,
+    "missing": 1,
+    "status": "excluded, missing observation"
+  },
+  {
+    "task": "anthropics__anthropic-sdk-python__16eb64__84aa15",
+    "raw": [
+      563,
+      583
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "1f193871315111c5618f092c52b8da4b44f2f52944a0d76dca017c8d2b201106",
+        "summary": {
+          "skipped": 91,
+          "passed": 563,
+          "failed": 340,
+          "error": 96,
+          "total": 1090,
+          "collected": 1090
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "fc506e7bb81e6355a22b473df27f293c5ee113956b7afb7c4fe9482c8ba4c45f",
+        "summary": {
+          "skipped": 136,
+          "failed": 436,
+          "passed": 583,
+          "error": 125,
+          "total": 1280,
+          "collected": 1280
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "3c281b539b9c343059497e2f6d667a9bc3797338c111b2b87fe2e12b0e11a2e0",
+        "summary": {
+          "skipped": 136,
+          "failed": 436,
+          "passed": 583,
+          "error": 125,
+          "total": 1280,
+          "collected": 1280
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": false,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "modelcontextprotocol__python-sdk__116c13__b19fa6",
+    "raw": [
+      672,
+      701,
+      33,
+      716,
+      716
+    ],
+    "nondecreasing": false,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "5964dffda1d36ad7298da587b115fb443a3f05c616a799932167e474179e8882",
+        "summary": {
+          "passed": 672,
+          "failed": 22,
+          "xfailed": 1,
+          "skipped": 2,
+          "total": 697,
+          "collected": 697
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "f8d1cbc03ab54cf25d57128594f93ca509fb611600c4ef8ded2562d3aa3e688d",
+        "summary": {
+          "passed": 701,
+          "failed": 6,
+          "xfailed": 1,
+          "skipped": 2,
+          "total": 710,
+          "collected": 710
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "241331f9d38a9f8268083bae1e15c4a34154a5714781b02202b5e309021eb3f9",
+        "summary": {
+          "passed": 33,
+          "total": 33,
+          "collected": 33
+        },
+        "empty_environment": true
+      },
+      "Iter_03": {
+        "report_sha256": "504f30915a2ea5f38a83735b8a802f81b0ae41fbac1399a3fc084f97c63674af",
+        "summary": {
+          "passed": 716,
+          "failed": 2,
+          "xfailed": 1,
+          "skipped": 2,
+          "total": 721,
+          "collected": 721
+        },
+        "empty_environment": true
+      },
+      "Iter_04": {
+        "report_sha256": "59f04a0b1dcb7cde9f33ffed692ef240797c9868d6e41d2d0159a639a2f1f56f",
+        "summary": {
+          "passed": 716,
+          "xfailed": 1,
+          "failed": 2,
+          "skipped": 2,
+          "total": 721,
+          "collected": 721
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "c18174e8156f0e7720eeff95d7ca0e2f9e8f3897d2a00faa334f897ef4330e6d",
+        "summary": {
+          "passed": 716,
+          "skipped": 2,
+          "xfailed": 1,
+          "failed": 2,
+          "total": 721,
+          "collected": 721
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": false,
+        "gained": 16,
+        "lost": 0,
+        "gains_sha256": "defb17de48b76a253c9c92fe9d4e99b9985e552910df343d7399b5ae3c547ede",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": false,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_02",
+        "after": "Iter_03",
+        "stable_ids": false,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_03",
+        "after": "Iter_04",
+        "stable_ids": false,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  },
+  {
+    "task": "miguelgrinberg__python-socketio__6bdc49__4bf487",
+    "raw": [
+      500,
+      0,
+      0,
+      0,
+      521,
+      0,
+      0,
+      0,
+      0,
+      551,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nondecreasing": false,
+    "missing": 18,
+    "status": "excluded, missing observation"
+  },
+  {
+    "task": "amaranth-lang__amaranth__46e0a0__a4402b",
+    "raw": [
+      559,
+      595,
+      595,
+      595,
+      596
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "2836d2aae15bd9382b67d079240f1ba64d9fba29713990338bb09e82befb40aa",
+        "summary": {
+          "failed": 185,
+          "passed": 559,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "failed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "passed"
+        }
+      },
+      "Iter_01": {
+        "report_sha256": "877dacd2baa42ba77f35c81153574097b713d7539160097d672b4bbbe4e9b694",
+        "summary": {
+          "failed": 149,
+          "passed": 595,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "passed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "failed"
+        }
+      },
+      "Iter_02": {
+        "report_sha256": "0f1bea1e73eb629187f7afc1e14884ec998811e7759508de745ce9b6cc50039e",
+        "summary": {
+          "failed": 149,
+          "passed": 595,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "passed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "failed"
+        }
+      },
+      "Iter_03": {
+        "report_sha256": "4bc1b306b9961309a4bcc0f4990a72a6c643ce8f59eaabba7d9f21856411a4df",
+        "summary": {
+          "failed": 149,
+          "passed": 595,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "failed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "passed"
+        }
+      },
+      "Iter_04": {
+        "report_sha256": "7270a9a82b9eb1fdd69f6503f71aa1737dd74103dd9bac1c7901a65002215722",
+        "summary": {
+          "failed": 148,
+          "passed": 596,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "passed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "passed"
+        }
+      },
+      "target": {
+        "report_sha256": "4bdf4e62e462840ffc0e53181775d1d6dcd79b38653784e9cbb076b9ae160dfe",
+        "summary": {
+          "failed": 148,
+          "passed": 596,
+          "total": 744,
+          "collected": 744
+        },
+        "empty_environment": true,
+        "watch": {
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const": "passed",
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum": "passed"
+        }
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": true,
+        "gained": 37,
+        "lost": 1,
+        "gains_sha256": "48e6ebeacf3881e32d1615724873e84d21090198ab10dbde731730012caca8b4",
+        "failed_nodes": [
+          "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum"
+        ]
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 0,
+        "lost": 0,
+        "gains_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_02",
+        "after": "Iter_03",
+        "stable_ids": true,
+        "gained": 1,
+        "lost": 1,
+        "gains_sha256": "210a1e5d8ffa25dc7125414882ce6004f2029cd6fd158a2232ad6955c0dd794c",
+        "failed_nodes": [
+          "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const"
+        ]
+      },
+      {
+        "before": "Iter_03",
+        "after": "Iter_04",
+        "stable_ids": true,
+        "gained": 1,
+        "lost": 0,
+        "gains_sha256": "fb0b869bc5c1698ba67f07ec1453bf2ffc9e0bba4e191d3e5c0043dedf116c89",
+        "failed_nodes": []
+      }
+    ],
+    "matched": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "node": "tests/test_hdl_dsl.py::DSLTestCase::test_Switch_enum",
+        "file_sha256": "71f0dc1e107b8758b4f30128225d2dc46c09688b42fe0d091dc9f297bef66550",
+        "final": "passed"
+      },
+      {
+        "before": "Iter_02",
+        "after": "Iter_03",
+        "node": "tests/test_hdl_ast.py::SignalTestCase::test_reset_shape_castable_const",
+        "file_sha256": "0df8460e70727719fa47d82943dd72dabca0cbb460bad5d526044f4250087fa4",
+        "final": "passed"
+      }
+    ]
+  },
+  {
+    "task": "aio-libs__yarl__576b5e__857930",
+    "raw": [
+      885,
+      934,
+      942
+    ],
+    "nondecreasing": true,
+    "missing": 0,
+    "stable_test_tree": true,
+    "reports": {
+      "Iter_00": {
+        "report_sha256": "215657345548cfba352a01d7b9b693855a1af3e1b07d3892c49c87b8caa2c875",
+        "summary": {
+          "passed": 885,
+          "failed": 38,
+          "total": 923,
+          "collected": 923
+        },
+        "empty_environment": true
+      },
+      "Iter_01": {
+        "report_sha256": "97670a283162136d6caa0d0a1b99f6f773055cacd3c9af651c965756ea7b838b",
+        "summary": {
+          "passed": 934,
+          "failed": 8,
+          "total": 942,
+          "collected": 942
+        },
+        "empty_environment": true
+      },
+      "Iter_02": {
+        "report_sha256": "355dc861b02ce75bbad7766d45f870611041cc4665971d8fced04fede0d46232",
+        "summary": {
+          "passed": 942,
+          "total": 942,
+          "collected": 942
+        },
+        "empty_environment": true
+      },
+      "target": {
+        "report_sha256": "f64831ac4a9c6b706cddbd5a88cadf04dc2ee03e5a6e737410db77765e5bb805",
+        "summary": {
+          "passed": 942,
+          "total": 942,
+          "collected": 942
+        },
+        "empty_environment": true
+      }
+    },
+    "pairs": [
+      {
+        "before": "Iter_00",
+        "after": "Iter_01",
+        "stable_ids": false,
+        "gained": 30,
+        "lost": 0,
+        "gains_sha256": "7ecd14cecd98c2db8402c47eb8a6a0c61d30c7a6d0ca1b4bbb2a31d2fe430529",
+        "failed_nodes": []
+      },
+      {
+        "before": "Iter_01",
+        "after": "Iter_02",
+        "stable_ids": true,
+        "gained": 8,
+        "lost": 0,
+        "gains_sha256": "609d7df758a5cd33a66c72b8ed78c4666bee6639416abbc35f628c0f2d87edac",
+        "failed_nodes": []
+      }
+    ],
+    "matched": []
+  }
+]

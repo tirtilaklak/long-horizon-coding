@@ -1,0 +1,100 @@
+{
+  "prefix_replay": {
+    "claude-opus-4.6": {
+      "tasks": 11,
+      "complete": 9,
+      "reports": 42,
+      "eligible": 7,
+      "affected": 1
+    },
+    "claude-sonnet-4.6": {
+      "tasks": 11,
+      "complete": 9,
+      "reports": 37,
+      "eligible": 9,
+      "affected": 1
+    }
+  },
+  "archives": 32,
+  "archive_bytes": 62924026027,
+  "selected_bytes": 4279880166,
+  "runs": 500,
+  "main": [
+    75,
+    345
+  ],
+  "task": {
+    "clusters": 95,
+    "lower": 0.155882,
+    "upper": 0.285714
+  },
+  "repository": {
+    "clusters": 66,
+    "lower": 0.154303,
+    "upper": 0.28115
+  },
+  "raw_nondecreasing": [
+    72,
+    342
+  ],
+  "stable_tests_including_target": [
+    62,
+    281
+  ],
+  "excluding_bake": [
+    72,
+    342
+  ],
+  "flat_only": 14,
+  "losses": 322,
+  "unrecovered": 2,
+  "bake_repeated_python_trees": [
+    {
+      "model": "glm-5.1",
+      "tree": "23dff078b475e668da8080fd4bb8ce73d002606d753959fc5b45afb9a89a075a",
+      "stages": [
+        "Iter_10",
+        "Iter_12",
+        "Iter_14",
+        "Iter_16",
+        "Iter_18",
+        "Iter_20"
+      ],
+      "patterns": 1
+    },
+    {
+      "model": "glm-5.1",
+      "tree": "4a328fc579c34f45980ea5394dc58bf68f395edfb2bf309f236c2cab769faa17",
+      "stages": [
+        "Iter_15",
+        "Iter_17",
+        "Iter_19"
+      ],
+      "patterns": 1
+    },
+    {
+      "model": "qwen3.7-max",
+      "tree": "04a2ed5c5ffaf0e16badebfeda8c92afa163dfc06af5cd9c54a310c89d63ae6b",
+      "stages": [
+        "Iter_10",
+        "Iter_12",
+        "Iter_14",
+        "Iter_20"
+      ],
+      "patterns": 1
+    },
+    {
+      "model": "qwen3.7-max",
+      "tree": "c4c1236344a39b401ef0ccf0b027756736b5d5022697990c9ba173333eed5668",
+      "stages": [
+        "Iter_09",
+        "Iter_11",
+        "Iter_13",
+        "Iter_15",
+        "Iter_17",
+        "Iter_19"
+      ],
+      "patterns": 1
+    }
+  ]
+}
