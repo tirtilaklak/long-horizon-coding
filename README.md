@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · 26 December 2026 · Working paper 2.0 · [DOI 10.5281/zenodo.25675714](https://doi.org/10.5281/zenodo.25675714)
 
+[NIH contributors to the paper](CREDITS.md)
+
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/coding/)** Which test would you rerun? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
 **[What happened when we reran the same edits?](followup/reruns/)** Two tests passed before their respective edits, failed afterward and passed in the target revisions. Both came from one project. A separately selected control passed throughout. These reruns used a new environment.
