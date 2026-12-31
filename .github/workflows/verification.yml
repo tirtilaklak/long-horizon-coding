@@ -25,6 +25,9 @@ jobs:
           python-version: '3.11'
       - name: Check the decision analysis
         run: python -B followup/decision/check.py
+      - name: Verify distinct check
+        run: |
+          python3 -BO followup/distinct-check/check.py
       - name: Verify checkout, unpacked ZIP and corruption diagnostics
         run: |
           sudo apt-get update -qq

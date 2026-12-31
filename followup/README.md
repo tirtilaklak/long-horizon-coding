@@ -36,7 +36,7 @@ The [500-run ledger](../results/runs.csv) gives **75 of 345 eligible histories (
 
 The 95% bootstrap interval is **15.6% to 28.6%**. Runs on the same task share tests, so each draw samples 95 eligible tasks with replacement and keeps their model runs together. The estimate divides affected runs by eligible runs in each draw. The limits are the nearest-rank 2.5th and 97.5th percentiles over 20,000 draws with seed 20261230. Grouping by the 66 repositories instead gives 15.4% to 28.1%. Neither interval accounts for archive selection. [Calculations and sensitivity checks](results.json)
 
-Four groups of identical Python snapshots in the [Bake records](../examples/bake/stages.csv) recur across 19 observations. Within each group, the totals and seven tracked test outcomes agree. Other files and runtime conditions could differ. No frozen snapshot was rerun. Use the flag to investigate a change. A release hold would need evidence that the failure reproduces and matters to users.
+Four groups of identical Python snapshots in the [Bake records](../examples/bake/stages.csv) recur across 19 observations. Within each group, the totals and seven tracked test outcomes agree. Other files and runtime conditions could differ. No frozen Bake snapshot was rerun. Use the flag to investigate a change. A release hold would need evidence that the failure reproduces and matters to users.
 
 ## Did the same test fail again?
 
@@ -71,7 +71,7 @@ The original rates predicted a 13.5% failure rate after a loss and 16.4% after a
 
 We froze [30 pairs](sample.csv) across 30 of the 31 affected repositories. Each pair follows one test on the same task and file. In the control it passed twice and every previous pass survived on a fixed roster. Datasette lacked a qualifying match. All 30 pairs agree on whether the capped total rose or stayed flat, and 24 share a model. Four pairs have flat totals. Giving each repository one pair limits the influence of Bake. It also leaves just one sampled transition with a repeated failure, in pycparser. This pilot cannot estimate the frequency of production defects or evaluate a policy of waiting for repeated failures.
 
-The [protocol](trial.md) separates the review decision from the evidence needed to justify a hold. **No frozen reruns or human reviews have been completed.** The compact reports identify Python files by digest. They do not contain runnable revisions or a verified environment.
+The [protocol](trial.md) separates the review decision from the evidence needed to justify a hold. The 30-pair human pilot remains open. In a separate [pycparser replay](reruns/README.md), two losses reproduced on frozen revisions in a new environment. The compact reports identify Python files by digest. They do not contain runnable revisions or a verified environment.
 
 ## Reproduce
 
