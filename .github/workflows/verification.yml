@@ -31,6 +31,11 @@ jobs:
           python3 -IBO followup/distinct-check/reuse.py
           python3 -IBO followup/distinct-check/rematch.py
           python3 -IBO followup/distinct-check/rematch_bounds.py
+      - name: Reproduce new-project comparisons
+        working-directory: followup/new-projects
+        run: |
+          python3 -B verify.py --manifest d2c9181b1dc545822036ef192a97a5603f6a15f1ed8f3ea169bc5042d64e9f18
+          python3 -B -m unittest -v
       - name: Verify checkout, unpacked ZIP and corruption diagnostics
         run: |
           sudo apt-get update -qq

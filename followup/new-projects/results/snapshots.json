@@ -1,0 +1,126 @@
+{
+  "new": {
+    "Iter_00": {
+      "TDD_fail_RDD_pass": 2,
+      "TDD_pass_RDD_fail": 1,
+      "comparable_calls": 60474,
+      "distinct": 54,
+      "files": 0,
+      "invalid": 8,
+      "other": 2698,
+      "pairs_with_disagreement": 2,
+      "roster": 1,
+      "same_report": 0
+    },
+    "RDD": {
+      "different": {
+        "affected": 14,
+        "events": 106,
+        "positive_steps": 33,
+        "projects": 30,
+        "steps": 155
+      },
+      "eligible": 30,
+      "same": {
+        "affected": 0,
+        "events": 0,
+        "positive_steps": 0,
+        "projects": 4,
+        "steps": 34
+      },
+      "steps": 189
+    },
+    "TDD": {
+      "different": {
+        "affected": 13,
+        "events": 66,
+        "positive_steps": 22,
+        "projects": 34,
+        "steps": 131
+      },
+      "eligible": 34,
+      "same": {
+        "affected": 0,
+        "events": 0,
+        "positive_steps": 0,
+        "projects": 3,
+        "steps": 12
+      },
+      "steps": 143
+    },
+    "target": {
+      "TDD_fail_RDD_pass": 0,
+      "TDD_pass_RDD_fail": 0,
+      "comparable_calls": 96129,
+      "distinct": 62,
+      "files": 0,
+      "invalid": 0,
+      "other": 2068,
+      "pairs_with_disagreement": 0,
+      "roster": 1,
+      "same_report": 0
+    }
+  },
+  "overlap": {
+    "Iter_00": {
+      "TDD_fail_RDD_pass": 20,
+      "TDD_pass_RDD_fail": 1,
+      "comparable_calls": 24489,
+      "distinct": 34,
+      "files": 0,
+      "invalid": 3,
+      "other": 1234,
+      "pairs_with_disagreement": 4,
+      "roster": 0,
+      "same_report": 0
+    },
+    "RDD": {
+      "different": {
+        "affected": 11,
+        "events": 54,
+        "positive_steps": 21,
+        "projects": 21,
+        "steps": 99
+      },
+      "eligible": 21,
+      "same": {
+        "affected": 0,
+        "events": 0,
+        "positive_steps": 0,
+        "projects": 1,
+        "steps": 3
+      },
+      "steps": 102
+    },
+    "TDD": {
+      "different": {
+        "affected": 4,
+        "events": 7,
+        "positive_steps": 5,
+        "projects": 21,
+        "steps": 87
+      },
+      "eligible": 21,
+      "same": {
+        "affected": 0,
+        "events": 0,
+        "positive_steps": 0,
+        "projects": 2,
+        "steps": 8
+      },
+      "steps": 95
+    },
+    "target": {
+      "TDD_fail_RDD_pass": 2,
+      "TDD_pass_RDD_fail": 1,
+      "comparable_calls": 27760,
+      "distinct": 37,
+      "files": 0,
+      "invalid": 0,
+      "other": 1216,
+      "pairs_with_disagreement": 2,
+      "roster": 0,
+      "same_report": 0
+    }
+  }
+}

@@ -6,6 +6,8 @@
 
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/coding/)** Which test would you rerun? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
+**[A check on 63 new projects](followup/new-projects/)** A test report showed 78 passes, then 82. Five tests started passing and one stopped. In 13 of 34 eligible test-driven histories, a passing test failed even though the total never fell. Inspecting the first edit caught nine of the 13. GPT-6.2 Sol picked five and GPT-6.1 Terra six in the first comparison. When we explained the stopping rule, Terra caught ten in one presentation and seven in the other.
+
 **[What if a control can count only once?](followup/distinct-check/)** With reuse, losses preceded six fewer next-call failures than controls. Across all largest subsets with distinct controls, losses preceded 16 to 21 more failures in 150 pairs.
 
 **[What happened when we reran the same edits?](followup/reruns/)** Two tests passed before their respective edits, failed afterward and passed in the target revisions. Both came from one project. A separately selected control passed throughout. These reruns used a new environment.

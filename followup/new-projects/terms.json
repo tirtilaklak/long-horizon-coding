@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "url": "https://huggingface.co/datasets/skylenage-ai/SWE-CI/raw/766e41b3a2606f220d30b9ae27f3bb68b262c611/README.md",
+    "sha256": "a191b34ec964b7bb255d35b2868e7da244742b2dcd42624befef169cd0e5bd6a",
+    "specific_metadata_terms": "CC-BY-4.0",
+    "heading": "1. Metadata"
+  },
+  "trajectory": {
+    "url": "https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/raw/8069ce71b2b39bcdc89b57449602bee6b0461277/README.md",
+    "sha256": "9bde9dc8ebfbda0627f48d0bf54483a848859c1bb08bdbd5b591d9adbd1c185f",
+    "card": "Apache-2.0"
+  }
+}

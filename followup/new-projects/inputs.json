@@ -1,0 +1,29 @@
+{
+  "archives": {
+    "RDD": {
+      "bytes": 7228036820,
+      "sha256": "2ad6885856aeda6d9ef4f8cea3c4906e12d7484ae88bdbcb6fd77031ae6ebf92",
+      "url": "https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/resolve/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv2_opencode_RDD/qwen3.7-max.tar.zst"
+    },
+    "TDD": {
+      "bytes": 7765881124,
+      "sha256": "d7aa48958edcf34c05743d5fad693a11ffb8baa99e9011a6c22e31972c119dc0",
+      "url": "https://huggingface.co/datasets/skylenage-ai/SWE-CI-trajectory/resolve/8069ce71b2b39bcdc89b57449602bee6b0461277/SWECIv2_opencode_TDD/qwen3.7-max.tar.zst"
+    }
+  },
+  "index": {
+    "url": "https://huggingface.co/api/datasets/skylenage-ai/SWE-CI-trajectory/tree/8069ce71b2b39bcdc89b57449602bee6b0461277?recursive=true&limit=1000"
+  },
+  "original": {
+    "sha256": "64121fb24ad7af4b42bd46685e8501a09804d5d0c306b3696e8f77235c271047",
+    "url": "https://raw.githubusercontent.com/tirtilaklak/long-horizon-coding/95f7e53f3db40f3c0bde827f2328a53f9f4e4636/results/runs.csv"
+  },
+  "scorer": {
+    "sha256": "79c906834ac32282c0cfee1212b03689040fd298c82602718a81b8eeb30e1394",
+    "url": "https://raw.githubusercontent.com/SKYLENAGE-AI/SWE-CI/b2a0620f0168a5a89681be7919a98d9a49ab22af/src/swe_ci/benchmark/summarize.py"
+  },
+  "v2": {
+    "sha256": "5da357bfb79aff512afaa52a0614c247e07a2c88e3248cf84881c6f9b351fbd8",
+    "url": "https://huggingface.co/datasets/skylenage-ai/SWE-CI/resolve/766e41b3a2606f220d30b9ae27f3bb68b262c611/metadata/default_v2.csv"
+  }
+}

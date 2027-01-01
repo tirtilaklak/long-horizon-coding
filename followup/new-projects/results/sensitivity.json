@@ -1,0 +1,21 @@
+{
+  "RDD": {
+    "baseline_discordant_events": 3,
+    "baseline_discordant_ids": 2,
+    "eligible": 30,
+    "other_affected": 14,
+    "other_events": 103,
+    "stable_affected": 12,
+    "stable_eligible": 28
+  },
+  "TDD": {
+    "baseline_discordant_events": 0,
+    "baseline_discordant_ids": 0,
+    "eligible": 34,
+    "other_affected": 13,
+    "other_events": 66,
+    "stable_affected": 13,
+    "stable_eligible": 31
+  },
+  "comparable_both_without_disagreement": 52
+}

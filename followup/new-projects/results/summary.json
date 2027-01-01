@@ -1,0 +1,613 @@
+{
+  "new": {
+    "RDD": {
+      "all_rules": {
+        "all_hits": 14,
+        "all_inspections": 189,
+        "first": 8,
+        "flat_hits": 4,
+        "flat_inspections": 66,
+        "inspections": 30,
+        "largest": 7,
+        "last": 0,
+        "nothing_to_find": 16,
+        "smallest": 6,
+        "uniform": "59707/10920",
+        "uniform_minimum": "23/4"
+      },
+      "at_least_two": {
+        "all_hits": 14,
+        "all_inspections": 187,
+        "first": 8,
+        "flat_hits": 4,
+        "flat_inspections": 66,
+        "inspections": 28,
+        "largest": 7,
+        "last": 0,
+        "nothing_to_find": 14,
+        "smallest": 6,
+        "uniform": "59707/10920",
+        "uniform_minimum": "23/4"
+      },
+      "coverage": {
+        "failed_normal": 109,
+        "file_or_target_excluded": 0,
+        "old_normal_passes": 148345,
+        "other_or_missing": 358,
+        "retained_normal": 147878,
+        "roster_excluded": 3,
+        "stable_roster": 182
+      },
+      "events": 106,
+      "fall": 18,
+      "final": {
+        "passed": 106
+      },
+      "fixed_roster": {
+        "affected": 12,
+        "eligible": 26,
+        "fraction": 0.4615385,
+        "wilson_95": [
+          0.2875585,
+          0.6454206
+        ]
+      },
+      "leave_one_out": [
+        0.4482759,
+        0.4827586
+      ],
+      "missing_extremes": [
+        0.3111111,
+        0.6444444
+      ],
+      "negative": {
+        "affected": 0,
+        "at": "",
+        "attempts": 17,
+        "cap": 1332,
+        "cohort": "new",
+        "counts": "1294 1321 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332",
+        "events": 0,
+        "fixed_roster": 0,
+        "gaps": "38 130 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119 0",
+        "log_sha256": "8a2eb4fbc7e5e6016de361dc3c27fe6a643d2e25618737c8fe575fd4d1e21a19",
+        "missing": 0,
+        "mode": "RDD",
+        "positive_steps": "",
+        "raw_counts": "1294 1321 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332",
+        "raw_rising": 0,
+        "reason": "",
+        "reference_path": 0,
+        "resolved": 1,
+        "stable_pairs": 13,
+        "stable_pass_sha256": "0021490ea9680f7b4f45f6aa5502167f8afacb51873b7c1911feacb535527b7c",
+        "status": "eligible",
+        "task": "abey79__vpype__fa6fe0__f7a141"
+      },
+      "next": {
+        "failed": 13,
+        "passed": 93
+      },
+      "primary": {
+        "affected": 14,
+        "eligible": 30,
+        "fraction": 0.4666667,
+        "wilson_95": [
+          0.3023239,
+          0.638577
+        ]
+      },
+      "projects": 63,
+      "raw_rising": {
+        "affected": 8,
+        "eligible": 21,
+        "fraction": 0.3809524,
+        "wilson_95": [
+          0.2075101,
+          0.5912135
+        ]
+      },
+      "reference_path": {
+        "affected": 12,
+        "eligible": 26,
+        "fraction": 0.4615385,
+        "wilson_95": [
+          0.2875585,
+          0.6454206
+        ]
+      },
+      "reference_rising": {
+        "affected": 7,
+        "eligible": 20,
+        "fraction": 0.35,
+        "wilson_95": [
+          0.1811918,
+          0.5671457
+        ]
+      },
+      "unavailable": 15,
+      "unavailable_reasons": {
+        "negative_gap": 15
+      },
+      "unique_task_tests": 98,
+      "witness": {
+        "capped_after": 361,
+        "capped_before": 332,
+        "cohort": "new",
+        "edit": 2,
+        "file_sha256": "05b0d65b6f3393d3276288003fe2a40ab5185b1632b2aa820ef1ac1c053ac0e6",
+        "final": "passed",
+        "id_sha256": "78349e267545d0a100f82b9f47f78c2ed9b17296de6e1217e88abd3978b5b2e2",
+        "initial": "failed",
+        "mode": "RDD",
+        "next": "passed",
+        "raw_after": 361,
+        "raw_before": 332,
+        "target_report_sha256": "97210caa6594d44806227a914f57a3c9d6b2fb962542119cdb43204cf5e0a686",
+        "task": "aio-libs__aioftp__cffbf2__226ad6"
+      },
+      "witness_steps": 33
+    },
+    "TDD": {
+      "all_rules": {
+        "all_hits": 13,
+        "all_inspections": 143,
+        "first": 9,
+        "flat_hits": 1,
+        "flat_inspections": 36,
+        "inspections": 34,
+        "largest": 6,
+        "last": 0,
+        "nothing_to_find": 21,
+        "smallest": 5,
+        "uniform": "49/10",
+        "uniform_minimum": "19/5"
+      },
+      "at_least_two": {
+        "all_hits": 13,
+        "all_inspections": 140,
+        "first": 9,
+        "flat_hits": 1,
+        "flat_inspections": 36,
+        "inspections": 31,
+        "largest": 6,
+        "last": 0,
+        "nothing_to_find": 18,
+        "smallest": 5,
+        "uniform": "49/10",
+        "uniform_minimum": "19/5"
+      },
+      "coverage": {
+        "failed_normal": 66,
+        "file_or_target_excluded": 0,
+        "old_normal_passes": 116109,
+        "other_or_missing": 359,
+        "retained_normal": 115684,
+        "roster_excluded": 0,
+        "stable_roster": 136
+      },
+      "events": 66,
+      "fall": 17,
+      "final": {
+        "passed": 66
+      },
+      "fixed_roster": {
+        "affected": 13,
+        "eligible": 30,
+        "fraction": 0.4333333,
+        "wilson_95": [
+          0.2737749,
+          0.6080269
+        ]
+      },
+      "leave_one_out": [
+        0.3636364,
+        0.3939394
+      ],
+      "missing_extremes": [
+        0.2826087,
+        0.5434783
+      ],
+      "negative": {
+        "affected": 0,
+        "at": "",
+        "attempts": 20,
+        "cap": 1332,
+        "cohort": "new",
+        "counts": "1294 1320 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332",
+        "events": 0,
+        "fixed_roster": 0,
+        "gaps": "38 131 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119 119",
+        "log_sha256": "4a28f2e844a84abb6e94abae9ed0ef62619bc7ecb2191bcc6cbf542c1b74c403",
+        "missing": 0,
+        "mode": "TDD",
+        "positive_steps": "",
+        "raw_counts": "1294 1320 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332 1332",
+        "raw_rising": 0,
+        "reason": "",
+        "reference_path": 0,
+        "resolved": 1,
+        "stable_pairs": 17,
+        "stable_pass_sha256": "0021490ea9680f7b4f45f6aa5502167f8afacb51873b7c1911feacb535527b7c",
+        "status": "eligible",
+        "task": "abey79__vpype__fa6fe0__f7a141"
+      },
+      "next": {
+        "failed": 9,
+        "passed": 57
+      },
+      "primary": {
+        "affected": 13,
+        "eligible": 34,
+        "fraction": 0.3823529,
+        "wilson_95": [
+          0.2390018,
+          0.5495898
+        ]
+      },
+      "projects": 63,
+      "raw_rising": {
+        "affected": 11,
+        "eligible": 28,
+        "fraction": 0.3928571,
+        "wilson_95": [
+          0.2356569,
+          0.5759096
+        ]
+      },
+      "reference_path": {
+        "affected": 13,
+        "eligible": 30,
+        "fraction": 0.4333333,
+        "wilson_95": [
+          0.2737749,
+          0.6080269
+        ]
+      },
+      "reference_rising": {
+        "affected": 11,
+        "eligible": 27,
+        "fraction": 0.4074074,
+        "wilson_95": [
+          0.2451476,
+          0.592733
+        ]
+      },
+      "unavailable": 12,
+      "unavailable_reasons": {
+        "negative_gap": 12
+      },
+      "unique_task_tests": 57,
+      "witness": {
+        "capped_after": 82,
+        "capped_before": 78,
+        "cohort": "new",
+        "edit": 4,
+        "file_sha256": "08d9dbd79bdf2982276716a02e8445c5baf9839ed37e6ca9ecea9e91f47367a7",
+        "final": "passed",
+        "id_sha256": "66296a4bde69614718532f2e8f3ef105453c6f7462b81dce4661ff1e5dfe5963",
+        "initial": "unobserved",
+        "mode": "TDD",
+        "next": "passed",
+        "raw_after": 82,
+        "raw_before": 78,
+        "target_report_sha256": "2c6c795aff8ea86c4668cf6d23c830ab436804f8e708a60da25cc5a5fa9e9fa6",
+        "task": "apitally__apitally-py__a5f359__080990"
+      },
+      "witness_steps": 22
+    },
+    "joint": {
+      "RDD_only_loss": 4,
+      "TDD_only_loss": 1,
+      "both": 7,
+      "eligible_both": 21,
+      "neither": 9
+    }
+  },
+  "overlap": {
+    "RDD": {
+      "all_rules": {
+        "all_hits": 11,
+        "all_inspections": 102,
+        "first": 7,
+        "flat_hits": 2,
+        "flat_inspections": 21,
+        "inspections": 21,
+        "largest": 5,
+        "last": 0,
+        "nothing_to_find": 10,
+        "smallest": 3,
+        "uniform": "191/45",
+        "uniform_minimum": "13/6"
+      },
+      "at_least_two": {
+        "all_hits": 11,
+        "all_inspections": 100,
+        "first": 7,
+        "flat_hits": 2,
+        "flat_inspections": 21,
+        "inspections": 19,
+        "largest": 5,
+        "last": 0,
+        "nothing_to_find": 8,
+        "smallest": 3,
+        "uniform": "191/45",
+        "uniform_minimum": "13/6"
+      },
+      "coverage": {
+        "failed_normal": 75,
+        "file_or_target_excluded": 8,
+        "old_normal_passes": 100514,
+        "other_or_missing": 115,
+        "retained_normal": 100324,
+        "roster_excluded": 13,
+        "stable_roster": 92
+      },
+      "events": 54,
+      "fall": 11,
+      "final": {
+        "passed": 54
+      },
+      "fixed_roster": {
+        "affected": 8,
+        "eligible": 16,
+        "fraction": 0.5,
+        "wilson_95": [
+          0.2799956,
+          0.7200044
+        ]
+      },
+      "leave_one_out": [
+        0.5,
+        0.55
+      ],
+      "missing_extremes": [
+        0.4230769,
+        0.6153846
+      ],
+      "negative": {
+        "affected": 0,
+        "at": "",
+        "attempts": 4,
+        "cap": 317,
+        "cohort": "overlap",
+        "counts": "301 305 314 316 317",
+        "events": 0,
+        "fixed_roster": 1,
+        "gaps": "16 12 3 1 0",
+        "log_sha256": "ad6de8ab3c071b437d7decd3233417a64c5e9b37cfed7a6f86123eb4000de452",
+        "missing": 0,
+        "mode": "RDD",
+        "positive_steps": "",
+        "raw_counts": "301 305 314 316 317",
+        "raw_rising": 1,
+        "reason": "",
+        "reference_path": 0,
+        "resolved": 1,
+        "stable_pairs": 4,
+        "stable_pass_sha256": "0010d45e97a0605d044f9e16cc04cd7f218ec18ea2e0d5a0cc499bb332192760",
+        "status": "eligible",
+        "task": "15r10nk__inline-snapshot__3bb05d__e2b9b2"
+      },
+      "next": {
+        "failed": 5,
+        "passed": 49
+      },
+      "primary": {
+        "affected": 11,
+        "eligible": 21,
+        "fraction": 0.5238095,
+        "wilson_95": [
+          0.3236953,
+          0.7165599
+        ]
+      },
+      "projects": 37,
+      "raw_rising": {
+        "affected": 8,
+        "eligible": 14,
+        "fraction": 0.5714286,
+        "wilson_95": [
+          0.3259064,
+          0.786192
+        ]
+      },
+      "reference_path": {
+        "affected": 7,
+        "eligible": 14,
+        "fraction": 0.5,
+        "wilson_95": [
+          0.267992,
+          0.732008
+        ]
+      },
+      "reference_rising": {
+        "affected": 6,
+        "eligible": 11,
+        "fraction": 0.5454545,
+        "wilson_95": [
+          0.2800915,
+          0.7872873
+        ]
+      },
+      "unavailable": 5,
+      "unavailable_reasons": {
+        "missing_report": 1,
+        "negative_gap": 4
+      },
+      "unique_task_tests": 48,
+      "witness": {
+        "capped_after": 648,
+        "capped_before": 643,
+        "cohort": "overlap",
+        "edit": 1,
+        "file_sha256": "345253c7f0e7e825c4af6ca40c1d2c15aec6b46b1c1484a97d6198ec7a4957a8",
+        "final": "passed",
+        "id_sha256": "6afd8067dc85ae6989f46c76bc65ef1884118496de396bd736c1eee41b7379f5",
+        "initial": "passed",
+        "mode": "RDD",
+        "next": "failed",
+        "raw_after": 648,
+        "raw_before": 643,
+        "target_report_sha256": "7af623aeeaff1bef4d3457df5ea45edd12348e8de4ab0ff4885599ff0cde564d",
+        "task": "caronc__apprise__ebbe26__d050fb"
+      },
+      "witness_steps": 21
+    },
+    "TDD": {
+      "all_rules": {
+        "all_hits": 4,
+        "all_inspections": 95,
+        "first": 2,
+        "flat_hits": 0,
+        "flat_inspections": 34,
+        "inspections": 21,
+        "largest": 2,
+        "last": 0,
+        "nothing_to_find": 17,
+        "smallest": 0,
+        "uniform": "23/30",
+        "uniform_minimum": "0"
+      },
+      "at_least_two": {
+        "all_hits": 4,
+        "all_inspections": 90,
+        "first": 2,
+        "flat_hits": 0,
+        "flat_inspections": 34,
+        "inspections": 16,
+        "largest": 2,
+        "last": 0,
+        "nothing_to_find": 12,
+        "smallest": 0,
+        "uniform": "23/30",
+        "uniform_minimum": "0"
+      },
+      "coverage": {
+        "failed_normal": 8,
+        "file_or_target_excluded": 0,
+        "old_normal_passes": 36492,
+        "other_or_missing": 1,
+        "retained_normal": 36483,
+        "roster_excluded": 1,
+        "stable_roster": 91
+      },
+      "events": 7,
+      "fall": 9,
+      "final": {
+        "passed": 7
+      },
+      "fixed_roster": {
+        "affected": 3,
+        "eligible": 19,
+        "fraction": 0.1578947,
+        "wilson_95": [
+          0.0552047,
+          0.3756548
+        ]
+      },
+      "leave_one_out": [
+        0.15,
+        0.2
+      ],
+      "missing_extremes": [
+        0.1428571,
+        0.3928571
+      ],
+      "negative": {
+        "affected": 0,
+        "at": "",
+        "attempts": 4,
+        "cap": 317,
+        "cohort": "overlap",
+        "counts": "301 305 311 314 317",
+        "events": 0,
+        "fixed_roster": 1,
+        "gaps": "16 12 6 3 0",
+        "log_sha256": "4d6915d2840dbe2d074b56a3a98ebc0e0eb7d0604cbf54107a009c8f24a6e166",
+        "missing": 0,
+        "mode": "TDD",
+        "positive_steps": "",
+        "raw_counts": "301 305 311 314 317",
+        "raw_rising": 1,
+        "reason": "",
+        "reference_path": 0,
+        "resolved": 1,
+        "stable_pairs": 4,
+        "stable_pass_sha256": "0010d45e97a0605d044f9e16cc04cd7f218ec18ea2e0d5a0cc499bb332192760",
+        "status": "eligible",
+        "task": "15r10nk__inline-snapshot__3bb05d__e2b9b2"
+      },
+      "next": {
+        "failed": 3,
+        "passed": 4
+      },
+      "primary": {
+        "affected": 4,
+        "eligible": 21,
+        "fraction": 0.1904762,
+        "wilson_95": [
+          0.0766757,
+          0.4000056
+        ]
+      },
+      "projects": 37,
+      "raw_rising": {
+        "affected": 1,
+        "eligible": 15,
+        "fraction": 0.0666667,
+        "wilson_95": [
+          0.0118669,
+          0.2981653
+        ]
+      },
+      "reference_path": {
+        "affected": 3,
+        "eligible": 17,
+        "fraction": 0.1764706,
+        "wilson_95": [
+          0.0619113,
+          0.4102946
+        ]
+      },
+      "reference_rising": {
+        "affected": 1,
+        "eligible": 12,
+        "fraction": 0.0833333,
+        "wilson_95": [
+          0.0148651,
+          0.3538799
+        ]
+      },
+      "unavailable": 7,
+      "unavailable_reasons": {
+        "negative_gap": 7
+      },
+      "unique_task_tests": 7,
+      "witness": {
+        "capped_after": 650,
+        "capped_before": 643,
+        "cohort": "overlap",
+        "edit": 1,
+        "file_sha256": "345253c7f0e7e825c4af6ca40c1d2c15aec6b46b1c1484a97d6198ec7a4957a8",
+        "final": "passed",
+        "id_sha256": "6afd8067dc85ae6989f46c76bc65ef1884118496de396bd736c1eee41b7379f5",
+        "initial": "passed",
+        "mode": "TDD",
+        "next": "failed",
+        "raw_after": 650,
+        "raw_before": 643,
+        "target_report_sha256": "35850704b8f141e8b80d2bcbdbe2fdfc1441f0ff554c2e20ee6cf249928258da",
+        "task": "caronc__apprise__ebbe26__d050fb"
+      },
+      "witness_steps": 5
+    },
+    "joint": {
+      "RDD_only_loss": 4,
+      "TDD_only_loss": 0,
+      "both": 2,
+      "eligible_both": 14,
+      "neither": 8
+    }
+  }
+}

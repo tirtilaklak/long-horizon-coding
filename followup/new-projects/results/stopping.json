@@ -1,0 +1,440 @@
+{
+  "RDD": {
+    "controls": {
+      "at_least_two": {
+        "affected": 14,
+        "first": 8,
+        "last": 0,
+        "probability_at_least_first": "15346393/44352000",
+        "projects": 28,
+        "uniform": "59707/10920",
+        "uniform_nonfinal": "10587/1540"
+      },
+      "positive_final_gap": {
+        "affected": 0,
+        "eligible": 2,
+        "last_hits": 0
+      },
+      "zero_final_gap": {
+        "affected": 14,
+        "eligible": 28,
+        "last_hits": 0
+      }
+    },
+    "sol": {
+      "A_vs_B": {
+        "blind": {
+          "hits_both": 6,
+          "hits_left_only": 0,
+          "hits_neither": 22,
+          "hits_right_only": 0,
+          "identical_valid_choices": 28,
+          "projects": 28,
+          "valid_both": 28
+        },
+        "informed": {
+          "hits_both": 6,
+          "hits_left_only": 1,
+          "hits_neither": 20,
+          "hits_right_only": 1,
+          "identical_valid_choices": 24,
+          "projects": 28,
+          "valid_both": 28
+        }
+      },
+      "forms": {
+        "a": {
+          "blind": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 2,
+            "hits": 6,
+            "invalid_cases": {},
+            "last_choices": 12,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "2df3d7d938545a8dbc5915911841bc4104c8c0c783ff1b0d910e4afc1c345c01",
+            "reply_sha256": "5c61bb7b039e4624e43117a80aa6efafbc18e302cd39eee62b571ec1e39c520a"
+          },
+          "blind_vs_informed": {
+            "change_hits": 1,
+            "change_last_choices": -12,
+            "hits_both": 5,
+            "hits_left_only": 1,
+            "hits_neither": 20,
+            "hits_right_only": 2,
+            "identical_valid_choices": 15,
+            "projects": 28,
+            "valid_both": 28
+          },
+          "informed": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 4,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "ef439eaba6ee3c9ef4fe303fd9ac1bc5361d3244b8b2ab6e19249109f8f14bb7",
+            "reply_sha256": "4f668df1cdb138ac74b69086d405162e1c72a64072869764648787ef34c7f185"
+          }
+        },
+        "b": {
+          "blind": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 2,
+            "hits": 6,
+            "invalid_cases": {},
+            "last_choices": 12,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "77c4140049af1678c587a13bb85fcd2fd4a5912a3c3eca5878ae11beeaf3b390",
+            "reply_sha256": "09550b7cbd2e55c911f6cc4a916c94328217f2610c0b04d1a27dec8095da6ade"
+          },
+          "blind_vs_informed": {
+            "change_hits": 1,
+            "change_last_choices": -12,
+            "hits_both": 6,
+            "hits_left_only": 0,
+            "hits_neither": 21,
+            "hits_right_only": 1,
+            "identical_valid_choices": 16,
+            "projects": 28,
+            "valid_both": 28
+          },
+          "informed": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 6,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "2e3e3ed3cb63fcae3abfb8b8df0737b3f3e26887a2ae0017a0d62c25f7759ff5",
+            "reply_sha256": "13e5e1c148612f95abce386db57cdf14eb0860a0c1c3cdf50550212bfb803797"
+          }
+        }
+      }
+    },
+    "terra": {
+      "A_vs_B": {
+        "blind": {
+          "hits_both": 5,
+          "hits_left_only": 2,
+          "hits_neither": 21,
+          "hits_right_only": 0,
+          "identical_valid_choices": 23,
+          "projects": 28,
+          "valid_both": 28
+        },
+        "informed": {
+          "hits_both": 4,
+          "hits_left_only": 3,
+          "hits_neither": 21,
+          "hits_right_only": 0,
+          "identical_valid_choices": 20,
+          "projects": 28,
+          "valid_both": 28
+        }
+      },
+      "forms": {
+        "a": {
+          "blind": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 22,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "2df3d7d938545a8dbc5915911841bc4104c8c0c783ff1b0d910e4afc1c345c01",
+            "reply_sha256": "c9971cd4079d18cdf3b5e3a9ce49dc5e1ad31ad41bc1257a1d301bdd514d1197"
+          },
+          "blind_vs_informed": {
+            "change_hits": 0,
+            "change_last_choices": 0,
+            "hits_both": 7,
+            "hits_left_only": 0,
+            "hits_neither": 21,
+            "hits_right_only": 0,
+            "identical_valid_choices": 27,
+            "projects": 28,
+            "valid_both": 28
+          },
+          "informed": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 23,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "ef439eaba6ee3c9ef4fe303fd9ac1bc5361d3244b8b2ab6e19249109f8f14bb7",
+            "reply_sha256": "01a313469d31e736142e3d7e42cca4149216d8115c20a73c5aa5d2d6206c324e"
+          }
+        },
+        "b": {
+          "blind": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 17,
+            "hits": 5,
+            "invalid_cases": {},
+            "last_choices": 1,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "77c4140049af1678c587a13bb85fcd2fd4a5912a3c3eca5878ae11beeaf3b390",
+            "reply_sha256": "137e6a6d231a816061b6a93ce4cd84a1e8ec18293d210e38d6f9d903b5f79266"
+          },
+          "blind_vs_informed": {
+            "change_hits": -1,
+            "change_last_choices": 0,
+            "hits_both": 4,
+            "hits_left_only": 1,
+            "hits_neither": 23,
+            "hits_right_only": 0,
+            "identical_valid_choices": 24,
+            "projects": 28,
+            "valid_both": 28
+          },
+          "informed": {
+            "affected": 14,
+            "extra_choices": 0,
+            "first_choices": 16,
+            "hits": 4,
+            "invalid_cases": {},
+            "last_choices": 1,
+            "malformed": false,
+            "projects": 28,
+            "prompt_sha256": "2e3e3ed3cb63fcae3abfb8b8df0737b3f3e26887a2ae0017a0d62c25f7759ff5",
+            "reply_sha256": "7863a755ee9416ae6b67cd62451c035f47b12284c52ec78a52d16de562b4d31a"
+          }
+        }
+      }
+    }
+  },
+  "TDD": {
+    "controls": {
+      "at_least_two": {
+        "affected": 13,
+        "first": 9,
+        "last": 0,
+        "probability_at_least_first": "23327/134400",
+        "projects": 31,
+        "uniform": "49/10",
+        "uniform_nonfinal": "1489/210"
+      },
+      "positive_final_gap": {
+        "affected": 0,
+        "eligible": 1,
+        "last_hits": 0
+      },
+      "zero_final_gap": {
+        "affected": 13,
+        "eligible": 33,
+        "last_hits": 0
+      }
+    },
+    "sol": {
+      "A_vs_B": {
+        "blind": {
+          "hits_both": 5,
+          "hits_left_only": 0,
+          "hits_neither": 26,
+          "hits_right_only": 0,
+          "identical_valid_choices": 31,
+          "projects": 31,
+          "valid_both": 31
+        },
+        "informed": {
+          "hits_both": 7,
+          "hits_left_only": 0,
+          "hits_neither": 24,
+          "hits_right_only": 0,
+          "identical_valid_choices": 30,
+          "projects": 31,
+          "valid_both": 31
+        }
+      },
+      "forms": {
+        "a": {
+          "blind": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 2,
+            "hits": 5,
+            "invalid_cases": {},
+            "last_choices": 19,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "c87d4b73a9615ce615ec1f80386a9965132f0d45f37d89514e7bf56a3fe310f4",
+            "reply_sha256": "5519f27046f53a07378c2704ea39e112f287e4d3b347d79a6d4344fb0249f2fd"
+          },
+          "blind_vs_informed": {
+            "change_hits": 2,
+            "change_last_choices": -19,
+            "hits_both": 5,
+            "hits_left_only": 0,
+            "hits_neither": 24,
+            "hits_right_only": 2,
+            "identical_valid_choices": 12,
+            "projects": 31,
+            "valid_both": 31
+          },
+          "informed": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 8,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "3b44fe3e0da10b96a289fffff17cd5b79a97c06579894119beefe48b5b7c8550",
+            "reply_sha256": "1d5cceffd2e476fa854779a2b4a2e71ec307d1a26f081367df95b194ec11fbcb"
+          }
+        },
+        "b": {
+          "blind": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 2,
+            "hits": 5,
+            "invalid_cases": {},
+            "last_choices": 19,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "73aec67aeaa4c37ee0cdd9d0282590b12045c89448c289b05afeb3c017f92027",
+            "reply_sha256": "e63b674b44289e2086da41216be2e78bce10bcc6ff5734e1294c2affef3b03ad"
+          },
+          "blind_vs_informed": {
+            "change_hits": 2,
+            "change_last_choices": -19,
+            "hits_both": 5,
+            "hits_left_only": 0,
+            "hits_neither": 24,
+            "hits_right_only": 2,
+            "identical_valid_choices": 11,
+            "projects": 31,
+            "valid_both": 31
+          },
+          "informed": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 8,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "3dcb82976c33cb751d8eefe272285d581e64e57936605e8949411b4acba49800",
+            "reply_sha256": "2a93b882ca2a144953e183efd9aac24a3c0b8d3aab7b7317bd92a5b6435aa42f"
+          }
+        }
+      }
+    },
+    "terra": {
+      "A_vs_B": {
+        "blind": {
+          "hits_both": 1,
+          "hits_left_only": 5,
+          "hits_neither": 23,
+          "hits_right_only": 2,
+          "identical_valid_choices": 0,
+          "projects": 31,
+          "valid_both": 31
+        },
+        "informed": {
+          "hits_both": 4,
+          "hits_left_only": 3,
+          "hits_neither": 18,
+          "hits_right_only": 6,
+          "identical_valid_choices": 10,
+          "projects": 31,
+          "valid_both": 31
+        }
+      },
+      "forms": {
+        "a": {
+          "blind": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 26,
+            "hits": 6,
+            "invalid_cases": {},
+            "last_choices": 2,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "c87d4b73a9615ce615ec1f80386a9965132f0d45f37d89514e7bf56a3fe310f4",
+            "reply_sha256": "1b2a7e4d2dd1464e6f9a05d0d3ad91c1b8d73cc661e7ea438d81cbf66b0c30cc"
+          },
+          "blind_vs_informed": {
+            "change_hits": 1,
+            "change_last_choices": -1,
+            "hits_both": 1,
+            "hits_left_only": 5,
+            "hits_neither": 19,
+            "hits_right_only": 6,
+            "identical_valid_choices": 5,
+            "projects": 31,
+            "valid_both": 31
+          },
+          "informed": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 8,
+            "hits": 7,
+            "invalid_cases": {},
+            "last_choices": 1,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "3b44fe3e0da10b96a289fffff17cd5b79a97c06579894119beefe48b5b7c8550",
+            "reply_sha256": "20b3bd1b7b72fed0c60a7713f7cc5ac4bdf83bc437a8e1b592f8b9601267efdf"
+          }
+        },
+        "b": {
+          "blind": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 2,
+            "hits": 3,
+            "invalid_cases": {},
+            "last_choices": 21,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "73aec67aeaa4c37ee0cdd9d0282590b12045c89448c289b05afeb3c017f92027",
+            "reply_sha256": "258d569c8dd07c81871cadb24548cd8772ab94d358505e7f0c667507e2a4aa7a"
+          },
+          "blind_vs_informed": {
+            "change_hits": 7,
+            "change_last_choices": -21,
+            "hits_both": 3,
+            "hits_left_only": 0,
+            "hits_neither": 21,
+            "hits_right_only": 7,
+            "identical_valid_choices": 3,
+            "projects": 31,
+            "valid_both": 31
+          },
+          "informed": {
+            "affected": 13,
+            "extra_choices": 0,
+            "first_choices": 19,
+            "hits": 10,
+            "invalid_cases": {},
+            "last_choices": 0,
+            "malformed": false,
+            "projects": 31,
+            "prompt_sha256": "3dcb82976c33cb751d8eefe272285d581e64e57936605e8949411b4acba49800",
+            "reply_sha256": "c692c26be5b22e4cbd1997f3175e1a4d607f3af25ac94edfc17da26386828561"
+          }
+        }
+      }
+    }
+  }
+}
