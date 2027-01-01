@@ -53,6 +53,18 @@ def card(d,mode='TDD',task='project',group='new'):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_input_guards(self):
+        from scan_v2 import checked_roster
+        one = dict(task="owner__repo__abcde0__123456", project="owner__repo", cohort="new")
+        self.assertEqual(len(checked_roster([one])), 1)
+        for bad in ([one, one], [dict(one, task="owner__repo__abcde__1234567")]):
+            with self.assertRaises(ValueError):
+                checked_roster(bad)
+        target = fixture("PFF", "FPF")["stages"]["target"]["report"]
+        target["summary"]["unexpected"] = 0
+        with self.assertRaises(ValueError):
+            validate(target)
+
     def test_frozen(self):
         check_freeze()
         check_design()

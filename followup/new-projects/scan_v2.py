@@ -35,7 +35,21 @@ def check_freeze():
 
 def roster():
     with (ROOT/'selection.csv').open() as src:
-        return {r['task']: r['cohort'] for r in csv.DictReader(src)}
+        rows = list(csv.DictReader(src))
+    return checked_roster(rows)
+
+
+def checked_roster(rows):
+    import re
+    out = {}
+    for row in rows:
+        key = row['task']
+        project, left, right = key.rsplit('__', 2)
+        if (key in out or not all(re.fullmatch('[a-f0-9]{6}', part) for part in (left,right))
+                or project.casefold() != row['project'].casefold() or row['cohort'] not in ('new','overlap')):
+            raise ValueError('Invalid or duplicate task')
+        out[key] = row['cohort']
+    return out
 
 
 def download_range(meta, lo):

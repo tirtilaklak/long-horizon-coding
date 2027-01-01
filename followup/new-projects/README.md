@@ -139,3 +139,7 @@ On Form A with the same information, Terra recovered three others and lost five,
 The input is the [stopping comparison](stopping/), which differs from the earlier exercise. The comparison reuses saved answers. Two presentations tell us little about the frequency of these outcomes on new projects. This is a retrospective choice. Before switching, a team could test new projects with only the information available at review time and record the severity of misses and time spent inspecting each choice.
 
 Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
+
+### Reuse check
+
+The frozen project selector checked the joined length of two commit suffixes. It remains available as originally run. The scanner now checks six hexadecimal characters per suffix and rejects repeated task IDs. The reducer and analyzer now both reject unrecognized summary columns, including zero counts. The released counts are unchanged.

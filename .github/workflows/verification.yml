@@ -36,7 +36,7 @@ jobs:
       - name: Reproduce new-project comparisons
         working-directory: followup/new-projects
         run: |
-          python3 -B verify.py --manifest 2e6cdf5a970c52dafa71fe3439f020a3d5546688d2fe26de56db6a905b5a385b
+          python3 -B verify.py --manifest 412c1f408c8121d63665fb1656993a56af00711df01e976272a56c41536a4315
           python3 -IBO recovery.py
           python3 -B -m unittest -v
       - name: Verify checkout, unpacked ZIP and corruption diagnostics

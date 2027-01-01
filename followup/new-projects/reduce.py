@@ -26,6 +26,9 @@ def validate(rep):
     summary = rep.get('summary')
     if (not isinstance(summary,dict) or any(type(k) is not int or k < 0 for k in summary.values())):
         raise ValueError('invalid_summary')
+    allowed = set('passed failed skipped error xfailed xpassed rerun retried unknown total collected deselected'.split())
+    if set(summary) - allowed:
+        raise ValueError('invalid_summary')
     by_name = {}
     counts = Counter()
     for name,status,setup,call,teardown in rep['tests']:
