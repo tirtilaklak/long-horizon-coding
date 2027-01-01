@@ -122,3 +122,20 @@ The [local plan](protocol.md) predates inspection of these v2 outcomes. It has n
 Run `python3.11 -B verify.py` to rebuild the results from [anonymous test records](cards.jsonl.gz). The [full instructions](reproduce.md) include a second calculation using full test IDs from the original archives. Both implementations share the same reader. No archived program ran here.
 
 Prepared by OpenAI Codex for Musa Emin Ozdem · 1 January 2027. This extends the original analysis to new projects. Independent human review remains open.
+
+## What did Terra find that a first-edit check missed?
+
+In this replay the model chose one edit per completed history. A hit means the chosen edit contained a hidden loss. Among the 31 TDD histories with at least two edits, 13 contained a lost pass behind a steady or rising count. Checking the first edit caught nine. On Form B, given the stopping rule, Terra caught ten. That extra hit hides a trade. **Terra found two histories the first edit missed and lost one that it caught.**
+
+On Form A with the same information, Terra recovered three others and lost five, for seven hits. Only one extra history appeared among Terra’s finds on both forms. The table compares the same histories, even when the order changes.
+
+| Informed TDD choice | Both methods caught it | Only the first edit | Only the model | Neither, among 13 affected |
+| --- | ---: | ---: | ---: | ---: |
+| Terra, A | 4 | 5 | 3 | 1 |
+| Terra, B | 8 | 1 | 2 | 2 |
+| Sol, A | 4 | 5 | 3 | 1 |
+| Sol, B | 4 | 5 | 3 | 1 |
+
+The input is the [stopping comparison](stopping/), which differs from the earlier exercise. The comparison reuses saved answers. Two presentations tell us little about the frequency of these outcomes on new projects. This is a retrospective choice. Before switching, a team could test new projects with only the information available at review time and record the severity of misses and time spent inspecting each choice.
+
+Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.

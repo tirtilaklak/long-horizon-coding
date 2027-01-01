@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.11'
+      - name: Verify the decision comparison
+        run: python3 -IBO followup/new-projects/decision_check.py
       - name: Check the decision analysis
         run: python -B followup/decision/check.py
       - name: Verify distinct check
@@ -34,7 +36,7 @@ jobs:
       - name: Reproduce new-project comparisons
         working-directory: followup/new-projects
         run: |
-          python3 -B verify.py --manifest 482c6917ebea7b8ad370d5e5fe5adacf8bb3184ae622e31693e323d96b29b8d8
+          python3 -B verify.py --manifest 2e6cdf5a970c52dafa71fe3439f020a3d5546688d2fe26de56db6a905b5a385b
           python3 -IBO recovery.py
           python3 -B -m unittest -v
       - name: Verify checkout, unpacked ZIP and corruption diagnostics
