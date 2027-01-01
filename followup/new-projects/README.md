@@ -39,6 +39,8 @@ Each affected project counts once in its archive. A test can contribute several 
 
 A loss counts only if the test passes in the reference revision. At the final edit, 33 of the 34 eligible TDD histories and 28 of the 30 RDD histories had every reference pass in their passing set. That includes every affected history. By definition, none of those last edits could show a qualifying loss.
 
+In the [frozen run table](results/runs.csv), `resolved` only means the pass count reached its ceiling. The [recovery table](results/recovery.csv) reports `reached_cap` and `final_gap_zero` separately for each eligible history. Only the second checks whether every reference pass appears in the final report. Run `python3.11 -IBO recovery.py` to check both fields.
+
 A total at the cap can hide a different result. In the TDD vpype run, the count reached the cap of 1,332 at edit two. At edit twenty, 119 reference passes were still missing. A reviewer needs the IDs to tell which tests came back. In each archive, one eligible history even had a drop in raw passes that the cap hid.
 
 ### Comparing the two archives
