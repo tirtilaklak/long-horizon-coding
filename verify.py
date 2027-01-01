@@ -14,7 +14,7 @@ VERSION = "1.1.0"
 MANUSCRIPT = "9b95381555d1eaf822179a205a5009efcba5f21d"
 # Fingerprints of complete, ordered manifests with the self-referential
 # verify.py digest replaced by zeros. Check the verifier itself externally.
-REPO_PIN = "9784e7ac6861e3ea56016df9f1e8d4c26761427d97be0e57f6067ed2e527452e"
+REPO_PIN = "27f281302e082263509e8849dff1448abd02a7a51331fabeb2ead74aa1885695"
 DATASET_PIN = "5c84cb4f5524916d1f3e4b4cb2ee8a44fee4121e3c945c8e8680835d15882eae"
 TASK_PIN = "6af7b1042ad0f40697941ab202aedd350748901a8c8cfe2dd6617b02c1ff95b7"
 MODELS = {"claude-opus-4.6", "claude-opus-4.7", "glm-5.1", "gpt-5.5", "qwen3.7-max"}

@@ -1,0 +1,7 @@
+archives,rule,candidate_losses,matched,new_links,unknown_pairs,loss_fails,control_fails,net,min_net,max_net,assignment_sha256
+first_five,original,207,150,0,0,23,3,20,20,20,bc49ebba55f7ab9e9ea9b04ae9f551807966805a27e0a1db2ca178ebafcc6f6a
+first_five,reversed,207,150,4,0,23,3,20,20,20,3cb49bccc7c941675e54e0a231589fcbcc388b2637ad4930e2a3126946557cf0
+without_bake,original,167,147,0,0,23,1,22,22,22,ac1625c6cbfb117ab9df9a3b44fa77cc0bcf141537217ec9a01bb27e5906aac0
+without_bake,reversed,167,147,4,0,23,1,22,22,22,035d45cbc443a45a7b05e804944dbf37bb97876d2cbb246c5f6dd99ff69b1864
+sixth,original,26,26,0,0,10,0,10,10,10,d4e65a7e801ff3611558f00b9397cafbf19e8c83b32eabbfbd2d766fbdc520bf
+sixth,reversed,26,26,2,0,10,0,10,10,10,190b3224588505e61ac5c0b1600cdcd951cb990d5b5d665ccd2e23c5462d53e3

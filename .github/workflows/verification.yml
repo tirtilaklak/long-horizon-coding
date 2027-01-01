@@ -28,6 +28,9 @@ jobs:
       - name: Verify distinct check
         run: |
           python3 -BO followup/distinct-check/check.py
+          python3 -IBO followup/distinct-check/reuse.py
+          python3 -IBO followup/distinct-check/rematch.py
+          python3 -IBO followup/distinct-check/rematch_bounds.py
       - name: Verify checkout, unpacked ZIP and corruption diagnostics
         run: |
           sudo apt-get update -qq
