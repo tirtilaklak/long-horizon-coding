@@ -24,6 +24,8 @@ class State:
         r=state['report']
         require(type(r['exitcode']) is int and r['exitcode'] in [0,1])
         self.summary=r['summary']
+        allowed = set("passed failed skipped error xfailed xpassed rerun retried unknown total collected deselected".split())
+        require(isinstance(self.summary, dict) and set(self.summary) <= allowed)
         require(all(type(v) is int and v>=0 for v in self.summary.values()))
         require(len(r['tests'])==self.summary['total']>0)
         if 'collected' in self.summary:

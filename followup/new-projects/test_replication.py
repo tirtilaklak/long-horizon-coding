@@ -53,6 +53,14 @@ def card(d,mode='TDD',task='project',group='new'):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_crosscheck_rejects_extra_zero(self):
+        from crosscheck import State
+        row = fixture('PFF', 'PPP')['stages']['Iter_00']
+        State(row)
+        row['report']['summary']['unexpected'] = 0
+        with self.assertRaises(ValueError):
+            State(row)
+
     def test_input_guards(self):
         from scan_v2 import checked_roster
         one = dict(task="owner__repo__abcde0__123456", project="owner__repo", cohort="new")

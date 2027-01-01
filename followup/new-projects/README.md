@@ -142,4 +142,4 @@ Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculat
 
 ### Reuse check
 
-The frozen project selector checked the joined length of two commit suffixes. It remains available as originally run. The scanner now checks six hexadecimal characters per suffix and rejects repeated task IDs. The reducer and analyzer now both reject unrecognized summary columns, including zero counts. The released counts are unchanged.
+The frozen project selector checked the joined length of two commit suffixes. It remains available as originally run. The scanner now checks six hexadecimal characters per suffix and rejects repeated task IDs. The reducer, analyzer and separate cross-check now reject unrecognized summary columns, including zero counts. The released counts are unchanged.

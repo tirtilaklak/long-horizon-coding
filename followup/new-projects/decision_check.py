@@ -20,6 +20,8 @@ for mode in MODES:
                     raise ValueError("Changed presentation")
                 text = (here / "stopping" / f"{stem}-{model}.txt").read_bytes()
                 counts, rows = choices(key, text)
+                if any(counts[k] for k in ("malformed", "extra_choices", "invalid_cases")):
+                    raise ValueError("Incomplete or invalid reply")
                 first = {t for t, r in rows.items() if r["first"]}
                 chosen = {t for t, r in rows.items() if r["model"]}
                 if len(chosen) != counts["hits"] or len(first) != (9 if mode == "TDD" else 8):
